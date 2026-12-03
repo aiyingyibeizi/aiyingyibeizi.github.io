@@ -20,6 +20,7 @@ import { sendNotify } from './services/notify';
 import { toCsv, csvDownload, csvFilename } from './services/export';
 import { emailConfig, sendMail } from './services/email';
 import { renderAdminUI } from './services/admin-ui';
+import weatherAdmin from './services/weather-admin';
 import { parseCsv } from './services/csv';
 import { issueCaptcha, verifyCaptcha, countIpFailure, isIpBlacklisted, blacklistIp, ipBlacklistCount, clearIpBlacklist, listIpBlacklist } from './services/captcha';
 import { checkScoreAnomaly } from './services/anomaly';
@@ -2212,6 +2213,9 @@ async function adminGw(c: any, next: any): Promise<Response | void> {
   return next();
 }
 app.use('/api/admin/*', adminGw);
+// 天气站管理代理：/api/admin/weather/* -> weather-api.apexon.qzz.io/admin
+// ADMIN_TOKEN 只存在于 Worker Secret，不下发到浏览器。
+app.route('/api/admin/weather', weatherAdmin);
 
 app.get('/api/admin/ping', async (c) => c.json({ ok: true }));
 

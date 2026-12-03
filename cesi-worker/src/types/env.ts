@@ -23,6 +23,12 @@ export interface Env {
   // 管理接口（/api/admin/*）的访问令牌；未配置时管理接口直接禁用
   ADMIN_TOKEN?: string;
 
+  // 天气站后台：服务端代理调用 weather-api.apexon.qzz.io/admin 用的密钥。
+  // 只作为 Worker Secret 存在，浏览器永远拿不到。
+  WEATHER_ADMIN_TOKEN?: string;
+  // 可选：覆盖天气接口基址（默认 https://weather-api.apexon.qzz.io）
+  WEATHER_API_BASE?: string;
+
   // 匿名 token（anon_xxx）的 HMAC 签名密钥（可选）。
   // 未配置时会从其它服务端密钥派生，用于给匿名身份签名，防止伪造 anon_ 前缀刷分。
   ANON_HMAC_SECRET?: string;

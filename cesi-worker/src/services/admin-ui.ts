@@ -15,6 +15,7 @@ const API_PREFIX = '/api/admin';
 /** 侧边导航 / 顶栏图标（在模板渲染阶段输出为内联 SVG） */
 const ICON_PATHS: Record<string, string> = {
   grid: '<path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+  cloud: '<path d="M7 18h10a4 4 0 000-8 6 6 0 00-11.6 1.6A3.2 3.2 0 007 18z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
   users: '<path d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 8a7 7 0 0114 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
   doc: '<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
   bell: '<path d="M12 4a5 5 0 015 5v4l2 3H5l2-3V9a5 5 0 015-5zM10 20a2 2 0 004 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -234,6 +235,7 @@ pre{background:rgba(8,13,26,.75);border:1px solid var(--line);border-radius:12px
       <button class="nav-item active" data-nav="overview" onclick="show('overview')">${iconSvg('grid')}<span>仪表盘</span></button>
       <button class="nav-item" data-nav="users" onclick="show('users')">${iconSvg('users')}<span>用户管理</span></button>
       <button class="nav-item" data-nav="content" onclick="show('content')">${iconSvg('doc')}<span>内容审核</span></button>
+      <button class="nav-item" data-nav="weather" onclick="show('weather')">${iconSvg('cloud')}<span>天气站</span></button>
       <button class="nav-item" data-nav="teaching" onclick="show('teaching')">${iconSvg('cap')}<span>教学管理</span></button>
       <button class="nav-item" data-nav="antichat" onclick="show('antichat')">${iconSvg('flag')}<span>防刷分</span></button>
       <button class="nav-item" data-nav="alerts" onclick="show('alerts')">${iconSvg('bell')}<span>安全告警</span></button>
@@ -255,6 +257,7 @@ pre{background:rgba(8,13,26,.75);border:1px solid var(--line);border-radius:12px
       <div id="view-overview"></div>
       <div id="view-users" style="display:none"></div>
       <div id="view-content" style="display:none"></div>
+      <div id="view-weather" style="display:none"></div>
       <div id="view-teaching" style="display:none"></div>
       <div id="view-antichat" style="display:none"></div>
       <div id="view-alerts" style="display:none"></div>
@@ -278,7 +281,7 @@ pre{background:rgba(8,13,26,.75);border:1px solid var(--line);border-radius:12px
 var API_PREFIX = '${API_PREFIX}';
 var TOKEN_KEY = 'apexon_admin_token';
 var state = { user: null, totpEnabled: true, admin: '' };
-var TITLES = { overview:'仪表盘', users:'用户管理', content:'内容审核', teaching:'教学管理', antichat:'防刷分', alerts:'安全告警', security:'登录加固', audit:'审计日志' };
+var TITLES = { overview:'仪表盘', users:'用户管理', content:'内容审核', weather:'天气站', teaching:'教学管理', antichat:'防刷分', alerts:'安全告警', security:'登录加固', audit:'审计日志' };
 
 function $(id){ return document.getElementById(id); }
 // 会话失效（令牌缺失/过期/被拒绝）时回到登录页，避免后台卡在“全加载失败（forbidden）”
@@ -427,12 +430,13 @@ function show(view){
   for (var i=0;i<items.length;i++){
     items[i].classList.toggle('active', items[i].getAttribute('data-nav') === view);
   }
-  var views = ['overview','users','content','teaching','antichat','alerts','security','audit'];
+  var views = ['overview','users','content','weather','teaching','antichat','alerts','security','audit'];
   for (var j=0;j<views.length;j++){ $('view-' + views[j]).style.display = views[j] === view ? 'block' : 'none'; }
   $('pageTitle').textContent = TITLES[view] || view;
   if (view === 'overview') renderOverview();
   if (view === 'users') renderUsers();
   if (view === 'content') renderContent();
+  if (view === 'weather') renderWeather();
   if (view === 'teaching') renderTeaching();
   if (view === 'antichat') renderAntichat();
   if (view === 'alerts') renderAlerts();
@@ -1080,6 +1084,221 @@ function renderAudit(){
     h += '</table></div>';
     el.innerHTML = h;
   }).catch(function(e){ el.innerHTML = '<div class="empty">加载失败：' + esc(e.message) + '</div>'; });
+}
+
+/* ---------- Weather station (weather.apexon.qzz.io) ---------- */
+var wLastCodes = '';
+function wTime(ms){
+  var n = Number(ms || 0);
+  if (!n) return '—';
+  var d = new Date(n);
+  return isNaN(d.getTime()) ? '—' : d.toLocaleString();
+}
+function wStat(label, value, sub){
+  return '<div class="card"><div class="muted" style="font-size:12px">' + esc(label) + '</div>'
+    + '<div style="font-size:26px;font-weight:700;margin-top:6px">' + esc(String(value)) + '</div>'
+    + '<div class="muted" style="font-size:12px;margin-top:4px">' + esc(sub || '') + '</div></div>';
+}
+function wCopy(el){
+  var text = (el && el.getAttribute && el.getAttribute('data-code')) || '';
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text);
+  } catch (e) { /* 忽略 */ }
+  toast('已复制', false);
+}
+function wGenCodes(){
+  var count = Number(($('wCodeCount') || {}).value) || 1;
+  var ttl = Number(($('wCodeTtl') || {}).value) || 30;
+  var out = $('wGenOut');
+  if (out) out.textContent = '生成中…';
+  api('/weather/codes', { method:'POST', body:{ count:count, ttlDays:ttl } }).then(function(d){
+    var list = (d && d.codes) || [];
+    wLastCodes = list.length
+      ? '<b>已生成（点一下复制）：</b><br>' + list.map(function(x){
+          return '<code class="mono" style="cursor:pointer" data-code="' + esc(x.code) + '" onclick="wCopy(this)">' + esc(x.code) + '</code>';
+        }).join('<br>')
+      : '没有返回兑换码';
+    renderWeather();
+  }).catch(function(e){ if (out) out.textContent = '生成失败：' + (e.message || e); });
+}
+function wRevoke(el){
+  var hash = (el && el.getAttribute && el.getAttribute('data-hash')) || '';
+  if (!confirm('确定作废这个兑换码？')) return;
+  api('/weather/codes/revoke', { method:'POST', body:{ hash:hash } }).then(function(){ renderWeather(); })
+    .catch(function(e){ toast('作废失败：' + (e.message || e), true); });
+}
+function wBan(el){
+  var ip = (el && el.getAttribute && el.getAttribute('data-ip')) || '';
+  if (!confirm('确定封禁 IP ' + ip + ' ？')) return;
+  api('/weather/ips/ban', { method:'POST', body:{ ip:ip, reason:'manual', ttlHours:0 } }).then(function(){ renderWeather(); })
+    .catch(function(e){ toast('封禁失败：' + (e.message || e), true); });
+}
+function wUnban(el){
+  var ip = (el && el.getAttribute && el.getAttribute('data-ip')) || '';
+  if (!confirm('确定解封 IP ' + ip + ' ？')) return;
+  api('/weather/ips/unban', { method:'POST', body:{ ip:ip } }).then(function(){ renderWeather(); })
+    .catch(function(e){ toast('解封失败：' + (e.message || e), true); });
+}
+function wCloseDetail(){
+  var box = $('wBondDetail');
+  if (box) box.innerHTML = '';
+}
+function wBond(el){
+  var id = (el && el.getAttribute && el.getAttribute('data-id')) || '';
+  var box = $('wBondDetail');
+  if (box) box.innerHTML = '<p class="muted">加载中…</p>';
+  api('/weather/bonds/' + encodeURIComponent(id)).then(function(d){
+    var b = (d && d.bond) || {};
+    var h = '<h3 style="margin:6px 0 10px">牵手详情 · ' + esc(b.id) + '</h3>';
+    h += '<p class="muted" style="font-size:13px">' + esc(b.hostName || '—') + ' ↔ ' + esc(b.guestName || b.pendingName || '—')
+      + ' · 状态 ' + esc(b.status) + ' · 消息 ' + esc(String(b.messages || 0))
+      + (b.unlimited ? ' · 长期有效' : '') + '</p>';
+    var msgs = b.messages || [];
+    if (!msgs.length) {
+      h += '<div class="empty">这段牵手还没有消息</div>';
+    } else {
+      h += '<div style="max-height:300px;overflow:auto;margin-top:10px">';
+      for (var i=0;i<msgs.length;i++){
+        var m = msgs[i];
+        h += '<div style="padding:8px 10px;margin-bottom:6px;border-radius:10px;background:rgba(255,255,255,.04)">'
+          + '<span class="muted mono" style="font-size:11px">' + esc(m.role) + ' · ' + wTime(m.createdAt) + '</span><br>'
+          + esc(m.body || '') + '</div>';
+      }
+      h += '</div>';
+    }
+    h += '<div style="display:flex;gap:10px;margin-top:12px">'
+      + '<button class="btn" data-id="' + esc(b.id) + '" onclick="wClearBond(this)">清空消息</button>'
+      + '<button class="btn" data-id="' + esc(b.id) + '" onclick="wDropBond(this)">解除牵手</button>'
+      + '<button class="btn ghost" onclick="wCloseDetail()">关闭</button></div>';
+    if (box) box.innerHTML = h;
+  }).catch(function(e){ if (box) box.innerHTML = '<p class="muted">加载失败：' + esc(e.message || e) + '</p>'; });
+}
+function wClearBond(el){
+  var id = (el && el.getAttribute && el.getAttribute('data-id')) || '';
+  if (!confirm('清空后双方都看不到这段对话，确定？')) return;
+  api('/weather/bonds/clear', { method:'POST', body:{ id:id } }).then(function(){ renderWeather(); })
+    .catch(function(e){ toast('清空失败：' + (e.message || e), true); });
+}
+function wDropBond(el){
+  var id = (el && el.getAttribute && el.getAttribute('data-id')) || '';
+  if (!confirm('解除后不可恢复，确定？')) return;
+  api('/weather/bonds/drop', { method:'POST', body:{ id:id } }).then(function(){ renderWeather(); })
+    .catch(function(e){ toast('解除失败：' + (e.message || e), true); });
+}
+function wSaveNotice(){
+  var text = (($('wNoticeText') || {}).value || '').trim();
+  var level = ($('wNoticeLevel') || {}).value || 'info';
+  api('/weather/notice', { method:'POST', body:{ text:text, level:level, until:0 } }).then(function(){
+    toast(text ? '公告已保存' : '公告已撤下', false);
+    renderWeather();
+  }).catch(function(e){ toast('保存失败：' + (e.message || e), true); });
+}
+function wClearNotice(){
+  if (!confirm('撤下天气站公告？')) return;
+  api('/weather/notice', { method:'POST', body:{ text:'', level:'info', until:0 } }).then(function(){ renderWeather(); })
+    .catch(function(e){ toast('操作失败：' + (e.message || e), true); });
+}
+function renderWeather(){
+  var el = $('view-weather');
+  el.innerHTML = '<p class="muted">加载中…</p>';
+  Promise.all([
+    api('/weather/overview'),
+    api('/weather/codes?limit=50'),
+    api('/weather/ips?limit=30'),
+    api('/weather/ips/banned'),
+    api('/weather/bonds?limit=30'),
+    api('/weather/site')
+  ]).then(function(r){
+    var ov = (r[0] && r[0].counts) || {};
+    var codes = (r[1] && r[1].items) || [];
+    var ips = (r[2] && r[2].items) || [];
+    var banned = (r[3] && r[3].items) || [];
+    var bonds = (r[4] && r[4].items) || [];
+    var site = r[5] || {};
+    var h = '';
+
+    h += '<div class="grid">';
+    h += wStat('牵手总数', ov.bonds || 0, '活跃 ' + (ov.bondsActive || 0) + ' · 待加入 ' + (ov.bondsWaiting || 0));
+    h += wStat('消息', ov.messages || 0, '全部牵手累计');
+    h += wStat('兑换码', ov.redeemCodesTotal || 0, '已用 ' + (ov.redeemCodesUsed || 0));
+    h += wStat('IP', ov.activeIps || 0, '封禁 ' + (ov.bannedIps || 0));
+    h += '</div>';
+
+    /* 兑换码 */
+    h += '<div class="card" style="margin-bottom:18px"><h3 style="margin:0 0 12px">兑换码</h3>';
+    h += '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">'
+      + '<input id="wCodeCount" type="number" min="1" max="100" value="1" title="数量" style="width:90px;padding:9px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text)">'
+      + '<input id="wCodeTtl" type="number" min="1" max="3650" value="30" title="有效天数" style="width:110px;padding:9px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text)">'
+      + '<button class="btn" onclick="wGenCodes()">生成</button>'
+      + '<button class="btn ghost" onclick="renderWeather()">刷新</button></div>';
+    h += '<div id="wGenOut" class="muted" style="margin:10px 0;line-height:1.8">' + wLastCodes + '</div>';
+    h += '<div class="table-wrap"><table><tr><th>Hash</th><th>状态</th><th>生成时间</th><th>使用</th><th></th></tr>';
+    if (!codes.length) h += '<tr><td colspan="5" class="muted">暂无兑换码</td></tr>';
+    for (var ci=0;ci<codes.length;ci++){
+      var cd = codes[ci];
+      h += '<tr><td class="mono">' + esc(String(cd.hash || '').slice(0, 12)) + '</td>'
+        + '<td>' + (cd.used ? '<span class="chip">已使用</span>' : '<span class="chip on">未使用</span>') + '</td>'
+        + '<td>' + wTime(cd.createdAt) + '</td>'
+        + '<td>' + (cd.usedIp ? esc(cd.usedIp) : '—') + '</td>'
+        + '<td>' + (cd.used ? '' : '<button class="btn ghost" data-hash="' + esc(cd.hash) + '" onclick="wRevoke(this)">作废</button>') + '</td></tr>';
+    }
+    h += '</table></div></div>';
+
+    /* IP */
+    h += '<div class="card" style="margin-bottom:18px"><h3 style="margin:0 0 12px">IP</h3>';
+    h += '<div class="table-wrap" style="margin-bottom:12px"><table><tr><th>活跃 IP</th><th>请求次数</th><th>最近出现</th><th></th></tr>';
+    if (!ips.length) h += '<tr><td colspan="4" class="muted">暂无记录</td></tr>';
+    for (var ii=0;ii<ips.length;ii++){
+      var ip = ips[ii];
+      h += '<tr><td class="mono">' + esc(ip.ip || '') + '</td><td>' + esc(String(ip.count || 0)) + '</td><td>' + wTime(ip.lastSeen) + '</td>'
+        + '<td><button class="btn ghost" data-ip="' + esc(ip.ip || '') + '" onclick="wBan(this)">封禁</button></td></tr>';
+    }
+    h += '</table></div>';
+    h += '<div class="table-wrap"><table><tr><th>已封禁</th><th>原因</th><th>时间</th><th></th></tr>';
+    if (!banned.length) h += '<tr><td colspan="4" class="muted">没有封禁记录</td></tr>';
+    for (var bi=0;bi<banned.length;bi++){
+      var bd = banned[bi];
+      h += '<tr><td class="mono">' + esc(bd.ip || '') + '</td><td>' + esc(bd.reason || '—') + '</td><td>' + wTime(bd.bannedAt) + '</td>'
+        + '<td><button class="btn ghost" data-ip="' + esc(bd.ip || '') + '" onclick="wUnban(this)">解封</button></td></tr>';
+    }
+    h += '</table></div></div>';
+
+    /* 牵手 */
+    h += '<div class="card" style="margin-bottom:18px"><h3 style="margin:0 0 12px">牵手会话</h3>';
+    h += '<div class="table-wrap"><table><tr><th>ID</th><th>状态</th><th>双方</th><th>消息</th><th>最近</th><th></th></tr>';
+    if (!bonds.length) h += '<tr><td colspan="6" class="muted">暂无牵手</td></tr>';
+    for (var k=0;k<bonds.length;k++){
+      var bo = bonds[k];
+      var who = (bo.hostName || '—') + ' ↔ ' + (bo.guestName || bo.pendingName || '—');
+      h += '<tr><td class="mono">' + esc(String(bo.id || '').slice(0, 12)) + '</td>'
+        + '<td>' + esc(bo.status || '') + (bo.unlimited ? ' · 长期' : '') + '</td>'
+        + '<td>' + esc(who) + '</td><td>' + esc(String(bo.messages || 0)) + '</td>'
+        + '<td>' + wTime(bo.lastMessageAt || bo.createdAt) + '</td>'
+        + '<td><button class="btn ghost" data-id="' + esc(bo.id) + '" onclick="wBond(this)">详情</button> '
+        + '<button class="btn ghost" data-id="' + esc(bo.id) + '" onclick="wClearBond(this)">清空</button> '
+        + '<button class="btn ghost" data-id="' + esc(bo.id) + '" onclick="wDropBond(this)">解除</button></td></tr>';
+    }
+    h += '</table></div><div id="wBondDetail" style="margin-top:14px"></div></div>';
+
+    /* 站点 */
+    var latest = site.latest || {};
+    var notice = site.notice || {};
+    h += '<div class="card"><h3 style="margin:0 0 12px">版本与公告</h3>';
+    h += '<p class="muted" style="font-size:13px">当前版本 ' + esc(latest.version || '—') + ' · versionCode ' + esc(String(latest.versionCode || '—'))
+      + ' · 发布 ' + esc(String(latest.releaseDate || '—')) + '</p>';
+    h += '<textarea id="wNoticeText" rows="3" placeholder="公告内容（留空=不显示）" style="width:100%;margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text);font-family:inherit">'
+      + esc(notice.text || '') + '</textarea>';
+    h += '<div style="display:flex;gap:10px;margin-top:10px;align-items:center">'
+      + '<select id="wNoticeLevel" style="padding:9px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text)">'
+      + '<option value="info"' + (notice.level === 'info' ? ' selected' : '') + '>普通</option>'
+      + '<option value="warn"' + (notice.level === 'warn' ? ' selected' : '') + '>警告</option></select>'
+      + '<button class="btn" onclick="wSaveNotice()">保存公告</button>'
+      + '<button class="btn ghost" onclick="wClearNotice()">撤下公告</button></div></div>';
+
+    el.innerHTML = h;
+  }).catch(function(e){
+    el.innerHTML = '<div class="empty">加载失败：' + esc(e.message || e) + '</div>';
+  });
 }
 
 /* init */
