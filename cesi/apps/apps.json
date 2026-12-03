@@ -5,7 +5,7 @@
       "id": "apexon-weather",
       "name": "APEXON 天气",
       "tagline": "把「看一眼天气」这件事做到极致",
-      "icon": "apps/apexon-weather-icon.png?v=46",
+      "icon": "apps/apexon-weather-icon.png?v=47",
       "platform": "android",
       "requirements": "Android 7.0+",
       "description": "实时天气、24 小时逐时预报、7 天趋势、空气质量与灾害预警，一屏读完。动态背景随天气切换，离线也能看上一份数据。",
@@ -15,21 +15,21 @@
         "离线可用"
       ],
       "latest": {
-        "version": "2.9.10",
-        "versionCode": 46,
+        "version": "2.9.11",
+        "versionCode": 47,
         "packageType": "apk",
         "date": "2026-12-03",
         "size": "36.51 MB",
-        "file": "apps/apexon-weather-2.9.10.apk?v=46",
-        "downloadUrl": "https://apexon.qzz.io/apps/apexon-weather-2.9.10.apk?v=46",
-        "sha256": "c25ccba570dde6569db9171ed90d6123b13fd3d61cef0aa17a14597c9d341d43",
+        "file": "apps/apexon-weather-2.9.11.apk?v=47",
+        "downloadUrl": "https://apexon.qzz.io/apps/apexon-weather-2.9.11.apk?v=47",
+        "sha256": "917fb6b743653af784d477d3977d6241558e13728d28b8f9e2b9f7555e0bc3f7",
         "minSdk": 24,
         "changelog": [
-          "新增「兑换码」：输入一串码，你和 TA 的牵手不再 30 天后自动断开。",
-          "新增管理入口：生成兑换码、查看使用情况、封禁异常 IP，合并在主站里。",
-          "修复部分桌面上小组件显示「加载小部件时出错」的问题。"
+          "管理后台整体搬到 api.apexon.qzz.io/admin：兑换码、IP 封禁、牵手会话与公告都在控制台里，天气站不再暴露任何管理入口。",
+          "兑换码入口移到「牵手」页；发现页只留一个不显眼的入口。",
+          "牵手聊天新增「⋯」菜单：可以删除对话（双方记录都清空，连接还在），也可以拉黑对方（随时解除）。"
         ],
-        "windowsFile": "apps/apexon-weather-setup-2.9.10.exe?v=46",
+        "windowsFile": "apps/apexon-weather-setup-2.9.11.exe?v=47",
         "webUrl": "https://weather.apexon.qzz.io/"
       }
     }

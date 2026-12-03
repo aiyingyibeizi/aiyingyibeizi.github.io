@@ -2,13 +2,13 @@
   "id": "com.apexon.weather",
   "name": "APEXON Weather",
   "nameZh": "APEXON 天气",
-  "version": "2.9.10",
-  "versionCode": 46,
+  "version": "2.9.11",
+  "versionCode": 47,
   "releaseDate": "2026-12-03",
-  "buildTime": "2026-12-03T19:24:12+08:00",
-  "size": 38287099,
+  "buildTime": "2026-12-03T23:11:48+08:00",
+  "size": 38287763,
   "sizeText": "36.51 MB",
-  "sha256": "C25CCBA570DDE6569DB9171ED90D6123B13FD3D61CEF0AA17A14597C9D341D43",
+  "sha256": "917FB6B743653AF784D477D3977D6241558E13728D28B8F9E2B9F7555E0BC3F7",
   "platform": "android",
   "packageType": "apk",
   "architectures": "universal",
@@ -19,7 +19,7 @@
   "publisher": "APEXON",
   "license": "Proprietary",
   "homepage": "https://apexon.qzz.io/",
-  "downloadUrl": "https://apexon.qzz.io/apps/apexon-weather-2.9.10.apk?v=46",
+  "downloadUrl": "https://apexon.qzz.io/apps/apexon-weather-2.9.11.apk?v=47",
   "icon": "icon-512x512.png",
   "iconUrl": "",
   "summary": "一个安静、克制、为每天而生的天气应用。",
@@ -28,54 +28,54 @@
   "descriptionEn": "APEXON Weather takes \"just checking the weather\" to its limit.\n\nReal-time conditions, 24-hour hourly forecast, 7-day trend, air quality with health advice and weather alerts — all readable on a single screen. The background shifts with the sky: clear, rain, snow, thunder, fog, starfield, each with its own palette.\n\nIt is thrifty: layered caching and request de-duplication keep daily API calls to a minimum, and a saved snapshot is still there when the network is not. It is also quiet: no pop-ups, no ads, no ornamental animation — only the numbers you actually need.\n\nCity search and multi-city management, auto / light / dark themes, 10 languages, safe-area aware on both iOS and Android, and installable to the home screen for offline use.\n\nI cannot control the weather, but I try my best to explain it clearly.",
   "changelogI18n": {
     "zh-CN": [
-      "新增「兑换码」：输入一串码，你和 TA 的牵手不再 30 天后自动断开。",
-      "新增管理入口：生成兑换码、查看使用情况、封禁异常 IP，合并在主站里。",
-      "修复部分桌面上小组件显示「加载小部件时出错」的问题。"
+      "管理后台整体搬到 api.apexon.qzz.io/admin：兑换码、IP 封禁、牵手会话与公告都在控制台里，天气站不再暴露任何管理入口。",
+      "兑换码入口移到「牵手」页；发现页只留一个不显眼的入口。",
+      "牵手聊天新增「⋯」菜单：可以删除对话（双方记录都清空，连接还在），也可以拉黑对方（随时解除）。"
     ],
     "zh-TW": [
-      "新增「兌換碼」：輸入一串碼，你和 TA 的牽手不再 30 天後自動斷開。",
-      "新增管理入口：產生兌換碼、查看使用情況、封禁異常 IP，合併在主站裡。",
-      "修復部分桌面上小工具顯示「載入小工具時出錯」的問題。"
+      "管理後台整體搬到 api.apexon.qzz.io/admin：兌換碼、IP 封禁、牽手會話與公告都在控制台裡，天氣站不再暴露任何管理入口。",
+      "兌換碼入口移到「牽手」頁；發現頁只留一個不顯眼的入口。",
+      "牽手聊天新增「⋯」選單：可以刪除對話（雙方記錄都清空，連接還在），也可以封鎖對方（隨時解除）。"
     ],
     "en": [
-      "New redeem code: enter one code and your bond no longer expires after 30 days.",
-      "New admin panel: generate codes, check usage and ban abusive IPs — right on the main site.",
-      "Fixed home-screen widgets showing “Problem loading widget” on some launchers."
+      "Admin console moved to api.apexon.qzz.io/admin — codes, IP bans, bond threads and notices all live there; the weather site exposes no admin entry at all.",
+      "Redeem moved into Hand in hand; Discover keeps only a quiet link.",
+      "Chats now have a “⋯” menu: delete the conversation (cleared on both sides, the connection stays) or block the other person (undo anytime)."
     ],
     "ja": [
-      "「引き換えコード」を追加：1 つのコードで、つながりが 30 日後に切れなくなります。",
-      "管理画面を追加：コードの発行・使用状況・不正 IP のブロックをメインサイトで。",
-      "一部のホーム画面でウィジェットが「ウィジェットの読み込みエラー」になる問題を修正。"
+      "管理画面は api.apexon.qzz.io/admin に集約：コード、IP ブロック、つながりのスレッド、お知らせはすべてコンソールで管理し、天気サイトには管理入口を出しません。",
+      "引き換えコードの入口を「ハンド・イン・ハンド」へ移動。発見ページには控えめなリンクだけ残しました。",
+      "チャットに「⋯」メニューを追加：会話の削除（双方の履歴を消去、つながりは維持）と相手のブロック（いつでも解除可）ができます。"
     ],
     "ko": [
-      "「교환 코드」 추가: 코드 하나로 연결이 30일 후 자동 해제되지 않습니다.",
-      "관리 화면 추가: 코드 생성, 사용 현황, 비정상 IP 차단을 메인 사이트에서.",
-      "일부 홈 화면에서 위젯이 “위젯 로드 오류”로 표시되던 문제를 수정했습니다."
+      "관리 화면을 api.apexon.qzz.io/admin으로 모았습니다. 코드, IP 차단, 연결 대화, 공지를 콘솔에서 관리하며 날씨 사이트에는 관리 입구가 없습니다.",
+      "교환 코드 입구를 「손잡기」로 옮겼고, 발견 페이지에는 눈에 띄지 않는 링크만 남겼습니다.",
+      "채팅에 「⋯」 메뉴 추가: 대화 삭제(양쪽 기록 삭제, 연결 유지)와 상대 차단(언제든 해제 가능)."
     ],
     "fr": [
-      "Nouveau code d'échange : un seul code et votre lien n'expire plus après 30 jours.",
-      "Nouveau panneau d'administration : générer des codes, suivre l'usage, bloquer les IP abusives — sur le site principal.",
-      "Correction des widgets d'écran d'accueil affichant « Erreur de chargement du widget » sur certains lanceurs."
+      "La console d'administration est désormais sur api.apexon.qzz.io/admin : codes, blocage d'IP, fils de lien et annonces y sont gérés ; le site météo n'expose plus aucune entrée d'admin.",
+      "Le code d'échange passe dans « Main dans la main » ; Découvrir ne garde qu'un lien discret.",
+      "Le chat gagne un menu « ⋯ » : supprimer la conversation (effacée des deux côtés, le lien reste) ou bloquer l'autre personne (annulable à tout moment)."
     ],
     "de": [
-      "Neu: Einlösecode — ein Code, und eure Verbindung läuft nicht mehr nach 30 Tagen ab.",
-      "Neu: Admin-Bereich — Codes erzeugen, Nutzung prüfen, auffällige IPs sperren, direkt auf der Hauptseite.",
-      "Behoben: Auf manchen Launchern zeigten Widgets „Fehler beim Laden des Widgets“."
+      "Der Admin-Bereich ist jetzt unter api.apexon.qzz.io/admin: Codes, IP-Sperren, Verbindungs-Threads und Hinweise werden dort verwaltet; die Wetterseite zeigt keinen Admin-Zugang mehr.",
+      "Einlösecode wandert zu „Hand in Hand“; Entdecken behält nur einen unauffälligen Link.",
+      "Der Chat hat nun ein „⋯“-Menü: Unterhaltung löschen (beidseitig geleert, Verbindung bleibt) oder die andere Person blockieren (jederzeit aufhebbar)."
     ],
     "es": [
-      "Nuevo código de canje: con un código, vuestro vínculo ya no caduca a los 30 días.",
-      "Nuevo panel de administración: generar códigos, ver el uso y bloquear IP abusivas en el sitio principal.",
-      "Corregido el error «Error al cargar el widget» en algunos lanzadores."
+      "El panel de administración pasa a api.apexon.qzz.io/admin: códigos, bloqueo de IP, hilos de vínculo y avisos se gestionan allí; la web del tiempo ya no expone ningún acceso de admin.",
+      "El canje se mueve a «Mano a mano»; Descubrir solo conserva un enlace discreto.",
+      "El chat añade un menú «⋯»: borrar la conversación (se vacía en ambos lados, el vínculo sigue) o bloquear a la otra persona (se puede deshacer cuando quieras)."
     ],
     "pt": [
-      "Novo código de resgate: com um código, a vossa ligação deixa de expirar aos 30 dias.",
-      "Novo painel de administração: gerar códigos, ver o uso e bloquear IPs abusivos no site principal.",
-      "Corrigido o erro «Erro ao carregar o widget» em alguns lançadores."
+      "O painel de administração passa para api.apexon.qzz.io/admin: códigos, bloqueio de IP, conversas de ligação e avisos ficam lá; o site do tempo deixa de expor qualquer entrada de admin.",
+      "O resgate passa para «De mãos dadas»; Descobrir mantém apenas um link discreto.",
+      "O chat ganha um menu «⋯»: apagar a conversa (limpa dos dois lados, a ligação mantém-se) ou bloquear a outra pessoa (podes desfazer quando quiseres)."
     ],
     "ru": [
-      "Новый код активации: один код — и ваша связь больше не истекает через 30 дней.",
-      "Новая админ-панель: генерация кодов, статистика и блокировка подозрительных IP прямо на основном сайте.",
-      "Исправлена ошибка «Ошибка загрузки виджета» на некоторых лаунчерах."
+      "Админ-панель переехала на api.apexon.qzz.io/admin: коды, блокировки IP, ветки связи и объявления теперь там; погодный сайт больше не показывает вход для админа.",
+      "Код активации переехал в «Рука в руке»; в «Обзоре» осталась только незаметная ссылка.",
+      "В чате появилось меню «⋯»: удалить переписку (очищается у обоих, связь остаётся) или заблокировать собеседника (можно снять в любой момент)."
     ]
   },
   "tags": [
@@ -88,15 +88,15 @@
   ],
   "requirements": "Android 7.0（API 24）及以上；无需 Google 服务；首次启动需授予定位权限以获取本地天气。",
   "requirementsEn": "Android 7.0 (API 24) or later; no Google services required; location permission is requested on first launch for local weather.",
-  "fileName": "apexon-weather-2.9.10.apk",
+  "fileName": "apexon-weather-2.9.11.apk",
   "changelog": [
-    "新增「兑换码」：输入一串码，你和 TA 的牵手不再 30 天后自动断开。",
-    "新增管理入口：生成兑换码、查看使用情况、封禁异常 IP，合并在主站里。",
-    "修复部分桌面上小组件显示「加载小部件时出错」的问题。"
+    "管理后台整体搬到 api.apexon.qzz.io/admin：兑换码、IP 封禁、牵手会话与公告都在控制台里，天气站不再暴露任何管理入口。",
+    "兑换码入口移到「牵手」页；发现页只留一个不显眼的入口。",
+    "牵手聊天新增「⋯」菜单：可以删除对话（双方记录都清空，连接还在），也可以拉黑对方（随时解除）。"
   ],
   "changelogEn": [
-    "New redeem code: enter one code and your bond no longer expires after 30 days.",
-    "New admin panel: generate codes, check usage and ban abusive IPs — right on the main site.",
-    "Fixed home-screen widgets showing “Problem loading widget” on some launchers."
+    "Admin console moved to api.apexon.qzz.io/admin — codes, IP bans, bond threads and notices all live there; the weather site exposes no admin entry at all.",
+    "Redeem moved into Hand in hand; Discover keeps only a quiet link.",
+    "Chats now have a “⋯” menu: delete the conversation (cleared on both sides, the connection stays) or block the other person (undo anytime)."
   ]
 }
