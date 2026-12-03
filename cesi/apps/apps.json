@@ -5,7 +5,7 @@
       "id": "apexon-weather",
       "name": "APEXON 天气",
       "tagline": "把「看一眼天气」这件事做到极致",
-      "icon": "apps/apexon-weather-icon.png?v=45",
+      "icon": "apps/apexon-weather-icon.png?v=46",
       "platform": "android",
       "requirements": "Android 7.0+",
       "description": "实时天气、24 小时逐时预报、7 天趋势、空气质量与灾害预警，一屏读完。动态背景随天气切换，离线也能看上一份数据。",
@@ -15,21 +15,21 @@
         "离线可用"
       ],
       "latest": {
-        "version": "2.9.9",
-        "versionCode": 45,
+        "version": "2.9.10",
+        "versionCode": 46,
         "packageType": "apk",
-        "date": "2026-11-21",
-        "size": "36.50 MB",
-        "file": "apps/apexon-weather-2.9.9.apk?v=45",
-        "downloadUrl": "https://apexon.qzz.io/apps/apexon-weather-2.9.9.apk?v=45",
-        "sha256": "23ea7384d1bddc5a7b142f55c421d08a1b43a7e142ec37acf1a74708d303a38f",
+        "date": "2026-12-03",
+        "size": "36.51 MB",
+        "file": "apps/apexon-weather-2.9.10.apk?v=46",
+        "downloadUrl": "https://apexon.qzz.io/apps/apexon-weather-2.9.10.apk?v=46",
+        "sha256": "c25ccba570dde6569db9171ed90d6123b13fd3d61cef0aa17a14597c9d341d43",
         "minSdk": 24,
         "changelog": [
-          "「牵手」的称呼改成你自己备注：你管 TA 叫爸爸，你这边就显示爸爸；TA 管你叫儿子，TA 那边显示儿子，两边互不影响。",
-          "聊天页标题就是你给 TA 的备注，消息前面标「你」或这个备注，不会再出现反过来的名字。",
-          "备注只存在你自己的手机上，不会传给对方。"
+          "新增「兑换码」：输入一串码，你和 TA 的牵手不再 30 天后自动断开。",
+          "新增管理入口：生成兑换码、查看使用情况、封禁异常 IP，合并在主站里。",
+          "修复部分桌面上小组件显示「加载小部件时出错」的问题。"
         ],
-        "windowsFile": "apps/apexon-weather-setup-2.9.9.exe?v=45",
+        "windowsFile": "apps/apexon-weather-setup-2.9.10.exe?v=46",
         "webUrl": "https://weather.apexon.qzz.io/"
       }
     }
