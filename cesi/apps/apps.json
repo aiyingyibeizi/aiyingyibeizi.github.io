@@ -5,7 +5,7 @@
       "id": "apexon-weather",
       "name": "APEXON 天气",
       "tagline": "把「看一眼天气」这件事做到极致",
-      "icon": "apps/apexon-weather-icon.png?v=47",
+      "icon": "apps/apexon-weather-icon.png?v=48",
       "platform": "android",
       "requirements": "Android 7.0+",
       "description": "实时天气、24 小时逐时预报、7 天趋势、空气质量与灾害预警，一屏读完。动态背景随天气切换，离线也能看上一份数据。",
@@ -15,21 +15,20 @@
         "离线可用"
       ],
       "latest": {
-        "version": "2.9.11",
-        "versionCode": 47,
+        "version": "2.9.12",
+        "versionCode": 48,
         "packageType": "apk",
-        "date": "2026-12-03",
-        "size": "36.51 MB",
-        "file": "apps/apexon-weather-2.9.11.apk?v=47",
-        "downloadUrl": "https://apexon.qzz.io/apps/apexon-weather-2.9.11.apk?v=47",
-        "sha256": "917fb6b743653af784d477d3977d6241558e13728d28b8f9e2b9f7555e0bc3f7",
+        "date": "2026-12-04",
+        "size": "36.52 MB",
+        "file": "apps/apexon-weather-2.9.12.apk?v=48",
+        "downloadUrl": "https://apexon.qzz.io/apps/apexon-weather-2.9.12.apk?v=48",
+        "sha256": "0acf6d9ed5d4e8c250be76311cd3cc8348ed6c9fd6ec88565c59d840551dd851",
         "minSdk": 24,
         "changelog": [
-          "管理后台整体搬到 api.apexon.qzz.io/admin：兑换码、IP 封禁、牵手会话与公告都在控制台里，天气站不再暴露任何管理入口。",
-          "兑换码入口移到「牵手」页；发现页只留一个不显眼的入口。",
-          "牵手聊天新增「⋯」菜单：可以删除对话（双方记录都清空，连接还在），也可以拉黑对方（随时解除）。"
+          "首页顶部新增公告条：管理员在控制台发布后，打开即见，可手动关闭；换成新公告会重新出现。",
+          "后台可设置最低版本：低于门槛的客户端会先提示更新，避免旧版本继续使用。"
         ],
-        "windowsFile": "apps/apexon-weather-setup-2.9.11.exe?v=47",
+        "windowsFile": "apps/apexon-weather-setup-2.9.12.exe?v=48",
         "webUrl": "https://weather.apexon.qzz.io/"
       }
     }
