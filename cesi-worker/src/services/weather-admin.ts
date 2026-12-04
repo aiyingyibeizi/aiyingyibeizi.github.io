@@ -177,7 +177,26 @@ weather.get('/site', async (c) => {
     latest = null;
   }
   const notice = await callWeather(c.env, { action: 'get_notice' });
-  return c.json({ ok: true, latest, notice: (notice.data && notice.data.notice) || null });
+  const config = await callWeather(c.env, { action: 'get_site_config' });
+  return c.json({
+    ok: true,
+    latest,
+    notice: (notice.data && notice.data.notice) || null,
+    config: (config.data && config.data.config) || null,
+  });
+});
+
+/** 保存站点策略（强制更新门槛；minVersionCode=0 关闭） */
+weather.post('/site-config', async (c) => {
+  const body = await c.req.json().catch(() => ({}));
+  const r = await callWeather(c.env, {
+    action: 'set_site_config',
+    minVersionCode: toInt(body.minVersionCode, 0, 0, 100000),
+    minVersionName: toStr(body.minVersionName, 24),
+    message: toStr(body.message, 300),
+    link: toStr(body.link, 200) || 'https://apexon.qzz.io',
+  });
+  return c.json(r.data, r.status as any);
 });
 
 /** 保存天气站公告（空 text = 撤下） */

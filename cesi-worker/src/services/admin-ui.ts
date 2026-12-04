@@ -1198,6 +1198,24 @@ function wClearNotice(){
   api('/weather/notice', { method:'POST', body:{ text:'', level:'info', until:0 } }).then(function(){ renderWeather(); })
     .catch(function(e){ toast('操作失败：' + (e.message || e), true); });
 }
+function wSavePolicy(){
+  var minVersionCode = parseInt((($('wMinCode') || {}).value || '0'), 10) || 0;
+  var minVersionName = (($('wMinName') || {}).value || '').trim();
+  var message = (($('wPolicyMsg') || {}).value || '').trim();
+  var link = (($('wPolicyLink') || {}).value || '').trim() || 'https://apexon.qzz.io';
+  api('/weather/site-config', { method:'POST', body:{
+    minVersionCode: minVersionCode, minVersionName: minVersionName, message: message, link: link
+  } }).then(function(){
+    toast(minVersionCode > 0 ? '已开启强制更新（最低 ' + minVersionCode + '）' : '已关闭强制更新', false);
+    renderWeather();
+  }).catch(function(e){ toast('保存失败：' + (e.message || e), true); });
+}
+function wClearPolicy(){
+  if (!confirm('关闭强制更新？')) return;
+  api('/weather/site-config', { method:'POST', body:{ minVersionCode:0, minVersionName:'', message:'', link:'' } })
+    .then(function(){ toast('已关闭强制更新', false); renderWeather(); })
+    .catch(function(e){ toast('操作失败：' + (e.message || e), true); });
+}
 function renderWeather(){
   var el = $('view-weather');
   el.innerHTML = '<p class="muted">加载中…</p>';
@@ -1293,7 +1311,22 @@ function renderWeather(){
       + '<option value="info"' + (notice.level === 'info' ? ' selected' : '') + '>普通</option>'
       + '<option value="warn"' + (notice.level === 'warn' ? ' selected' : '') + '>警告</option></select>'
       + '<button class="btn" onclick="wSaveNotice()">保存公告</button>'
-      + '<button class="btn ghost" onclick="wClearNotice()">撤下公告</button></div></div>';
+      + '<button class="btn ghost" onclick="wClearNotice()">撤下公告</button></div>';
+
+    /* 强制更新策略 */
+    var cfg = site.config || {};
+    var inp = 'padding:9px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text)';
+    h += '<div style="border-top:1px solid var(--line2);margin:16px 0 0;padding-top:14px">'
+      + '<p class="muted" style="font-size:13px;margin:0 0 10px">强制更新：客户端 versionCode 低于门槛时，遮住界面要求先更新；填 0 = 关闭。</p>'
+      + '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">'
+      + '<input id="wMinCode" type="number" min="0" value="' + esc(String(cfg.minVersionCode || 0)) + '" title="最低 versionCode" style="width:120px;' + inp + '">'
+      + '<input id="wMinName" value="' + esc(cfg.minVersionName || '') + '" placeholder="如 2.9.12" style="width:130px;' + inp + '">'
+      + '<input id="wPolicyLink" value="' + esc(cfg.link || 'https://apexon.qzz.io') + '" placeholder="更新地址" style="flex:1;min-width:210px;' + inp + '">'
+      + '</div>'
+      + '<textarea id="wPolicyMsg" rows="2" placeholder="提示文案（留空用默认）" style="width:100%;margin-top:10px;' + inp + ';font-family:inherit">' + esc(cfg.message || '') + '</textarea>'
+      + '<div style="display:flex;gap:10px;margin-top:10px">'
+      + '<button class="btn" onclick="wSavePolicy()">保存策略</button>'
+      + '<button class="btn ghost" onclick="wClearPolicy()">关闭强制更新</button></div></div></div>';
 
     el.innerHTML = h;
   }).catch(function(e){
