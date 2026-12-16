@@ -1,0 +1,401 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-bw="true">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://scripts.clarity.ms https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' blob: https:; font-src 'self' data:; connect-src 'self' https://api.apexon.qzz.io https://www.clarity.ms https://*.clarity.ms https://api.jamendo.com https://lrclib.net https://lyrics.ovh https://ipwho.is https://ipapi.co https://trae-api-cn.mchost.guru; base-uri 'self'; object-src 'none'; form-action 'self'">
+    <link rel="preconnect" href="https://api.apexon.qzz.io" crossorigin>
+    <meta name="description" content="APEXON: Starfall Protocol — 免费在线纵版太空射击小游戏。3 台战机、4 种武器、8 个星区、8 场双阶段首领战，支持键盘与触屏，打开即玩。">
+    <meta name="keywords" content="APEXON,Starfall Protocol,星际陨落,太空射击,竖版射击,网页小游戏,在线游戏,街机">
+    <meta name="author" content="APEXON">
+    <meta property="og:title" content="星际陨落：APEXON Starfall Protocol">
+    <meta property="og:description" content="纵版太空射击小游戏：3 台战机、4 种武器、8 个星区、8 场双阶段首领战，打开浏览器就能玩。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://apexon.qzz.io/starfall.html">
+    <meta property="og:image" content="https://apexon.qzz.io/assets/images/preview-final-hero.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="星际陨落：APEXON Starfall Protocol">
+    <meta name="twitter:description" content="纵版太空射击小游戏：3 台战机、4 种武器、8 个星区、8 场双阶段首领战，打开浏览器就能玩。">
+    <meta name="twitter:image" content="https://apexon.qzz.io/assets/images/preview-final-hero.png">
+    <title>星际陨落 - APEXON Starfall Protocol</title>
+    <link rel="canonical" href="https://apexon.qzz.io/starfall.html">
+    <link rel="icon" type="image/png" href="assets/favicon.png?v=1">
+    <link rel="stylesheet" href="styles/variables.css?v=10">
+    <link rel="stylesheet" href="styles/main.css?v=32">
+    <style>
+        .sf-head { text-align: center; margin: 6px 0 20px; }
+        .sf-head h1 { font-size: clamp(1.45rem, 3.4vw, 2.05rem); font-weight: 800; letter-spacing: .5px; margin: 0 0 8px; }
+        .sf-head p { color: var(--apex-text-secondary); font-size: .92rem; margin: 0; }
+
+        .sf-layout { display: flex; gap: 26px; align-items: flex-start; justify-content: center; flex-wrap: wrap; }
+        .sf-stage { position: relative; flex: 0 0 auto; width: 100%; max-width: min(480px, calc((100dvh - 170px) * 0.6)); min-width: 240px; aspect-ratio: 3 / 5; border-radius: 22px; overflow: hidden; background: #040713; border: 1px solid rgba(125, 211, 252, .18); box-shadow: 0 24px 70px rgba(2, 6, 23, .65), 0 0 0 1px rgba(255, 255, 255, .03) inset, 0 0 60px rgba(56, 189, 248, .12); touch-action: none; user-select: none; -webkit-user-select: none; outline: none; }
+        .sf-stage canvas#sfCanvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+
+        .sf-hud { position: absolute; inset: 0; pointer-events: none; z-index: 3; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+        .sf-hud[hidden] { display: none; }
+        .sf-hud__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding-right: 40px; }
+        .sf-hud__cell { display: flex; flex-direction: column; line-height: 1.15; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+        .sf-hud__k { font-size: 10px; letter-spacing: .12em; color: #7dd3fc; }
+        #sfScore { font-size: 20px; font-weight: 800; }
+        .sf-hud__sector { font-size: 12px; letter-spacing: .06em; color: #cbd5e1; padding-top: 5px; align-items: center; }
+        .sf-hud__combo { font-size: 16px; font-weight: 800; color: #94a3b8; text-align: right; transition: color .15s; padding-top: 2px; }
+        .sf-hud__combo.is-hot { color: #fbbf24; text-shadow: 0 0 12px rgba(251, 191, 36, .85); }
+        .sf-hud__bottom { display: flex; gap: 14px; align-items: center; font-size: 12px; flex-wrap: wrap; text-shadow: 0 1px 6px rgba(0, 0, 0, .8); }
+        .sf-stage.is-touch .sf-hud__bottom { padding-right: 64px; }
+        #sfLives { color: #f87171; }
+        #sfBombs { color: #fbbf24; }
+        #sfWeapon { color: #93c5fd; margin-left: auto; }
+
+        .sf-banner { position: absolute; left: 50%; top: 22%; transform: translate(-50%, -50%) scale(.92); z-index: 4; pointer-events: none; text-align: center; color: #fff; opacity: 0; transition: opacity .25s ease, transform .25s ease; white-space: nowrap; text-shadow: 0 0 22px rgba(56, 189, 248, .9), 0 2px 10px rgba(0, 0, 0, .8); }
+        .sf-banner.is-show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        .sf-banner b { display: block; font-size: clamp(18px, 4.4vw, 26px); font-weight: 800; letter-spacing: .08em; }
+        .sf-banner small { display: block; margin-top: 4px; font-size: 12px; letter-spacing: .24em; color: #7dd3fc; }
+
+        .sf-toasts { position: absolute; right: 12px; top: 84px; z-index: 6; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+        .sf-toast { background: rgba(15, 23, 42, .92); border: 1px solid rgba(250, 204, 21, .4); color: #fde68a; font-size: 12px; padding: 8px 12px; border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, .45); animation: sfToastIn .25s ease-out; max-width: 260px; }
+        @keyframes sfToastIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+
+        .sf-touch { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+        .sf-touch[hidden] { display: none; }
+        .sf-tbtn { position: absolute; pointer-events: auto; border: 1px solid rgba(255, 255, 255, .22); background: rgba(8, 15, 30, .55); color: #e2e8f0; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); -webkit-tap-highlight-color: transparent; font-family: inherit; }
+        .sf-tbtn--pause { right: 10px; top: 10px; width: 32px; height: 32px; font-size: 12px; }
+        .sf-tbtn--bomb { right: 14px; bottom: 18px; width: 56px; height: 56px; font-size: 20px; color: #fbbf24; border-color: rgba(251, 191, 36, .5); }
+        .sf-tbtn--bomb small { font-size: 8px; letter-spacing: .1em; opacity: .8; }
+
+        .sf-screen { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 22px 18px; text-align: center; color: #e2e8f0; background: radial-gradient(circle at 50% 35%, rgba(15, 23, 42, .74), rgba(3, 6, 16, .9)); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); overflow-y: auto; }
+        .sf-screen[hidden] { display: none; }
+        .sf-screen--panel { justify-content: flex-start; padding-top: 26px; gap: 10px; }
+
+        .sf-title { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-bottom: 6px; }
+        .sf-title__apex { font-size: 13px; letter-spacing: .5em; color: #7dd3fc; }
+        .sf-title__name { font-size: clamp(22px, 5.4vw, 34px); font-weight: 900; letter-spacing: .08em; background: linear-gradient(120deg, #7dd3fc, #c4b5fd 55%, #fda4af); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 16px rgba(125, 211, 252, .35)); }
+        .sf-title__zh { font-size: 13px; color: #94a3b8; letter-spacing: .4em; }
+
+        .sf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, .35); background: rgba(15, 23, 42, .6); color: #e2e8f0; font-size: 14px; font-weight: 700; cursor: pointer; transition: transform .12s ease, background .15s ease, border-color .15s ease; -webkit-tap-highlight-color: transparent; font-family: inherit; }
+        .sf-btn:hover { transform: translateY(-1px); border-color: rgba(125, 211, 252, .6); background: rgba(30, 41, 59, .8); }
+        .sf-btn:active { transform: translateY(0) scale(.98); }
+        .sf-btn--primary { border: none; background: linear-gradient(120deg, #38bdf8, #818cf8); color: #04101f; font-weight: 800; box-shadow: 0 10px 26px rgba(56, 189, 248, .3); }
+        .sf-btn--primary:hover { background: linear-gradient(120deg, #7dd3fc, #a5b4fc); }
+        .sf-btn--primary:disabled { opacity: .55; cursor: default; transform: none; }
+        .sf-btn--ghost { background: rgba(15, 23, 42, .5); }
+        .sf-btn--danger { color: #fca5a5; border-color: rgba(248, 113, 113, .4); }
+        .sf-btn--sm { padding: 7px 14px; font-size: 13px; }
+        #sfPlayBtn { min-width: 190px; padding: 13px 26px; font-size: 16px; letter-spacing: .08em; }
+
+        .sf-menu-diff { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+        .sf-chip { padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, .3); background: rgba(15, 23, 42, .55); color: #94a3b8; font-size: 12px; cursor: pointer; font-family: inherit; }
+        .sf-chip.is-on { color: #04101f; background: #7dd3fc; border-color: transparent; font-weight: 700; }
+        .sf-menu-ship { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #cbd5e1; background: rgba(15, 23, 42, .5); border: 1px solid rgba(148, 163, 184, .18); border-radius: 12px; padding: 7px 12px; max-width: 340px; flex-wrap: wrap; justify-content: center; }
+        .sf-menu-ship__dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+        .sf-menu-ship b { color: #f1f5f9; }
+        .sf-menu-ship span:last-child { color: #94a3b8; }
+        .sf-menu-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+        .sf-menu-hint { font-size: 11px; color: #64748b; margin-top: 4px; }
+
+        .sf-panel-title { font-size: 18px; font-weight: 800; margin: 0 0 4px; letter-spacing: .06em; }
+        .sf-panel-title small { font-size: 12px; color: #7dd3fc; font-weight: 600; margin-left: 6px; }
+
+        .sf-ships { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 380px; }
+        .sf-ship { display: flex; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(148, 163, 184, .22); background: rgba(15, 23, 42, .55); color: #cbd5e1; cursor: pointer; font-family: inherit; }
+        .sf-ship.is-on { border-color: rgba(125, 211, 252, .7); background: rgba(56, 189, 248, .12); box-shadow: 0 0 0 1px rgba(125, 211, 252, .3) inset; }
+        .sf-ship__dot { flex: 0 0 auto; width: 10px; height: 34px; border-radius: 6px; }
+        .sf-ship__body { display: flex; flex-direction: column; gap: 3px; }
+        .sf-ship__body b { color: #f1f5f9; font-size: 14px; }
+        .sf-ship__body b em { font-style: normal; font-size: 10px; color: #7dd3fc; letter-spacing: .12em; margin-left: 6px; }
+        .sf-ship__body small { font-size: 11px; color: #94a3b8; line-height: 1.45; }
+        .sf-ship__stats { display: flex; gap: 10px; font-size: 11px; color: #7dd3fc; flex-wrap: wrap; }
+
+        .sf-upcards { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 340px; }
+        .sf-upcard { position: relative; display: flex; flex-direction: column; gap: 3px; align-items: center; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(148, 163, 184, .3); background: rgba(15, 23, 42, .6); color: #e2e8f0; cursor: pointer; font-family: inherit; }
+        .sf-upcard:hover { border-color: rgba(125, 211, 252, .7); background: rgba(56, 189, 248, .14); }
+        .sf-upcard b { font-size: 15px; }
+        .sf-upcard small { font-size: 12px; color: #94a3b8; }
+        .sf-upcard__key { position: absolute; left: 10px; top: 8px; font-size: 10px; color: #0b1220; background: #7dd3fc; border-radius: 6px; padding: 1px 6px; font-weight: 800; }
+
+        .sf-board { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 6px; max-height: 58%; overflow-y: auto; text-align: left; }
+        .sf-board-row { display: grid; grid-template-columns: 30px 1fr auto; grid-template-areas: "rank name score" ". meta meta"; align-items: baseline; gap: 2px 8px; padding: 8px 10px; border-radius: 12px; background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .14); font-size: 13px; }
+        .sf-board-rank { grid-area: rank; color: #7dd3fc; font-weight: 800; }
+        .sf-board-row b { grid-area: name; color: #f1f5f9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .sf-board-score { grid-area: score; color: #fde68a; font-weight: 800; }
+        .sf-board-row small { grid-area: meta; color: #64748b; font-size: 10px; }
+        .sf-empty { color: #64748b; font-size: 12px; text-align: center; padding: 18px 6px; }
+
+        .sf-achs { width: 100%; max-width: 360px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 56%; overflow-y: auto; text-align: left; }
+        .sf-ach { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 12px; background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .14); opacity: .6; }
+        .sf-ach.is-on { opacity: 1; border-color: rgba(250, 204, 21, .4); }
+        .sf-ach__icon { font-size: 14px; }
+        .sf-ach b { font-size: 12px; color: #e2e8f0; }
+        .sf-ach small { font-size: 10px; color: #94a3b8; line-height: 1.4; }
+
+        .sf-set-row { width: 100%; max-width: 320px; display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 12px; background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .14); font-size: 13px; }
+        .sf-toggle { min-width: 58px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, .35); background: rgba(30, 41, 59, .7); color: #94a3b8; font-size: 12px; cursor: pointer; font-family: inherit; }
+        .sf-toggle.is-on { background: #7dd3fc; color: #04101f; border-color: transparent; font-weight: 700; }
+
+        .sf-over-title { font-size: 24px; font-weight: 800; letter-spacing: .1em; margin: 0; color: #f87171; text-shadow: 0 0 20px rgba(248, 113, 113, .4); }
+        .sf-over-title.is-victory { color: #fbbf24; text-shadow: 0 0 20px rgba(251, 191, 36, .45); }
+        .sf-over-score { display: flex; flex-direction: column; align-items: center; line-height: 1.1; }
+        .sf-over-score small { font-size: 10px; letter-spacing: .2em; color: #7dd3fc; }
+        .sf-over-score b { font-size: 34px; font-weight: 900; color: #f8fafc; text-shadow: 0 0 18px rgba(125, 211, 252, .45); }
+        .sf-over-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; max-width: 300px; }
+        .sf-over-cell { display: flex; flex-direction: column; gap: 2px; padding: 7px 10px; border-radius: 10px; background: rgba(15, 23, 42, .55); border: 1px solid rgba(148, 163, 184, .14); }
+        .sf-over-cell small { font-size: 10px; color: #64748b; letter-spacing: .08em; }
+        .sf-over-cell b { font-size: 13px; color: #e2e8f0; }
+        .sf-over-save { display: flex; gap: 6px; width: 100%; max-width: 300px; }
+        .sf-over-save input { flex: 1; min-width: 0; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, .35); background: rgba(2, 6, 18, .7); color: #f8fafc; font-size: 13px; outline: none; font-family: inherit; }
+        .sf-over-save input:focus { border-color: rgba(125, 211, 252, .7); }
+
+        .sf-side { flex: 1 1 260px; max-width: 340px; display: flex; flex-direction: column; gap: 12px; }
+        .sf-side-card { border-radius: 16px; padding: 14px 16px; background: var(--apex-surface, rgba(10, 14, 28, .72)); border: 1px solid var(--apex-border, rgba(34, 211, 238, .08)); }
+        .sf-side-card h3 { margin: 0 0 8px; font-size: .9rem; font-weight: 700; color: var(--apex-text, #f8fafc); }
+        .sf-side-card ul { margin: 0; padding-left: 18px; color: var(--apex-text-secondary, #9fb0c7); font-size: .8rem; line-height: 1.75; }
+        .sf-side-card kbd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; padding: 1px 5px; border-radius: 5px; background: rgba(148, 163, 184, .16); border: 1px solid rgba(148, 163, 184, .25); }
+        .sf-article { margin-top: 30px; }
+
+        @media (max-width: 900px) {
+            .sf-layout { flex-direction: column; align-items: center; }
+            .sf-stage { max-width: min(480px, calc((100dvh - 120px) * 0.6)); }
+            .sf-side { max-width: 480px; width: 100%; }
+        }
+    </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"APEXON: Starfall Protocol","alternateName":"星际陨落","url":"https://apexon.qzz.io/starfall.html","genre":"Arcade","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"description":"纵版太空射击小游戏：3 台战机、4 种武器、8 个星区、8 场双阶段首领战。"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://apexon.qzz.io/"},{"@type":"ListItem","position":2,"name":"星际陨落","item":"https://apexon.qzz.io/starfall.html"}]}</script>
+</head>
+<body>
+    <canvas id="particles"></canvas>
+<header class="apexon-header">
+        <div class="apexon-header__inner">
+            <div class="apexon-header-left">
+                <a href="index.html" class="apexon-header-logo nav-main" draggable="false" ondragstart="return false" onselectstart="return false">
+                    <img src="assets/favicon.png?v=1" alt="Logo" draggable="false">
+                    <span>APEXON</span>
+                </a>
+                <label class="apex-bw-toggle" id="bwToggle" data-i18n-title="themeToggle" title="切换深色/明亮主题">
+                    <input type="checkbox" id="bwToggleInput" data-i18n-aria-label="themeToggle" aria-label="切换主题">
+                    <span class="apex-bw-toggle__track">
+                        <span class="apex-bw-toggle__thumb">
+                            <span class="apex-bw-toggle__icon" id="bwToggleIcon">🌈</span>
+                        </span>
+                    </span>
+                </label>
+            </div>
+            <div class="apexon-header-center">
+                <button class="apexon-menu-btn" onclick="toggleMenu()" data-i18n-title="menuOpen" aria-label="打开菜单">☰</button>
+                <nav class="apexon-header-nav" id="headerPill">
+                    <a href="index.html" class="nav-main" data-i18n="navHome">首页</a>
+                </nav>
+                <a href="music.html" class="apex-music-btn" data-i18n="navMusic">Music</a>
+                <a href="apps.html" class="apex-apps-btn" data-i18n="navApp">APP</a>
+
+                <nav class="apexon-header-dropdown" id="headerDropdown">
+                    <a href="index.html" class="nav-main" data-i18n="navHome">首页</a>
+                    <a href="reaction.html" data-i18n="navReaction">反应测试</a>
+                    <a href="type.html" data-i18n="navType">打字测试</a>
+                    <a href="stick.html" data-i18n="navStick">注意力测试</a>
+                    <a href="number.html" data-i18n="navNumber">数字记忆</a>
+                    <a href="verbal.html" data-i18n="navVerbal">单词记忆</a>
+                    <a href="visual.html" data-i18n="navVisual">视觉记忆</a>
+                    <a href="sequence.html" data-i18n="navSequence">序列记忆</a>
+                    <a href="aim.html" data-i18n="navAim">瞄准训练</a>
+                    <a href="starfall.html" data-i18n="navStarfall">星际陨落</a>
+                    <a href="stroop.html" data-i18n="navStroop">Stroop 测试</a>
+                    <a href="nback.html" data-i18n="navNback">N-Back 测试</a>
+                    <a href="taskswitch.html" data-i18n="navTaskswitch">Task Switching</a>
+                    <a href="visualsearch.html" data-i18n="navVisualsearch">Visual Search</a>
+                    <a href="music.html" data-i18n="navMusic">Music</a>
+                    <a href="apps.html" data-i18n="navApp">APP</a>
+                </nav>
+            </div>
+            <div class="header-actions" style="position: relative;">
+                <div class="apex-style-picker" style="margin-right: 8px;"></div>
+                <button class="apex-palette-btn" title="切换主题配色">🎨</button>
+                <div class="apex-palette-panel" hidden>
+                    <h6>主题配色</h6>
+                    <div class="apex-palette-row">
+                        <div class="apex-palette-swatch" data-accent="cyan" style="background:#8b7efc;"></div>
+                        <div class="apex-palette-swatch" data-accent="emerald" style="background:#34d399;"></div>
+                        <div class="apex-palette-swatch" data-accent="amber" style="background:#fbbf24;"></div>
+                        <div class="apex-palette-swatch" data-accent="rose" style="background:#f472b6;"></div>
+                        <div class="apex-palette-swatch" data-accent="indigo" style="background:#818cf8;"></div>
+                        <div class="apex-palette-swatch" data-accent="coral" style="background:#fb923c;"></div>
+                        <div class="apex-palette-swatch" data-accent="sunset" style="background:#f97316;"></div>
+                        <div class="apex-palette-swatch" data-accent="mint" style="background:#2dd4bf;"></div>
+                        <div class="apex-palette-swatch" data-accent="crimson" style="background:#f43f5e;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container sf-page">
+        <div class="sf-head">
+            <h1 data-sf="gameTitle">星际陨落：APEXON Starfall Protocol</h1>
+            <p data-sf="gameSub">纵版太空射击小游戏 · 3 台战机 · 4 种武器 · 8 个星区 · 8 场双阶段首领战</p>
+        </div>
+
+        <div class="sf-layout">
+            <div class="sf-stage" id="sfStage">
+                <canvas id="sfCanvas" width="480" height="800" aria-label="Starfall 游戏画面"></canvas>
+
+                <div class="sf-hud" id="sfHud" hidden>
+                    <div class="sf-hud__top">
+                        <div class="sf-hud__cell"><span class="sf-hud__k" data-sf="score">得分</span><b id="sfScore">0</b></div>
+                        <div class="sf-hud__cell sf-hud__sector" id="sfSector">星区 1 / 8</div>
+                        <div class="sf-hud__cell sf-hud__combo" id="sfCombo">× 1</div>
+                    </div>
+                    <div class="sf-hud__bottom">
+                        <span id="sfLives">❤ 3</span>
+                        <span id="sfBombs">◆ 2</span>
+                        <span id="sfWeapon"></span>
+                    </div>
+                </div>
+
+                <div class="sf-banner" id="sfBanner"></div>
+                <div class="sf-toasts" id="sfToasts"></div>
+
+                <div class="sf-touch" id="sfTouchUI" hidden>
+                    <button type="button" class="sf-tbtn sf-tbtn--pause" id="sfBtnPause" aria-label="暂停">Ⅱ</button>
+                    <button type="button" class="sf-tbtn sf-tbtn--bomb" id="sfBtnBomb" aria-label="投放炸弹">◆<small>BOMB</small></button>
+                </div>
+
+                <section class="sf-screen" id="sfMenu">
+                    <div class="sf-title">
+                        <span class="sf-title__apex">APEXON</span>
+                        <span class="sf-title__name">STARFALL PROTOCOL</span>
+                        <span class="sf-title__zh" data-sf="title">星际陨落</span>
+                    </div>
+                    <div class="sf-menu-diff" id="sfDiffChips"></div>
+                    <div class="sf-menu-ship" id="sfMenuShip"></div>
+                    <button type="button" class="sf-btn sf-btn--primary" id="sfPlayBtn" data-sf="play">开始任务</button>
+                    <div class="sf-menu-row">
+                        <button type="button" class="sf-btn sf-btn--ghost" id="sfHangarBtn" data-sf="hangar">机库</button>
+                        <button type="button" class="sf-btn sf-btn--ghost" id="sfBoardBtn" data-sf="board">排行榜</button>
+                        <button type="button" class="sf-btn sf-btn--ghost" id="sfAchBtn" data-sf="ach">成就</button>
+                        <button type="button" class="sf-btn sf-btn--ghost" id="sfSettingsBtn" data-sf="settings">设置</button>
+                    </div>
+                    <div class="sf-menu-hint" data-sf="menuHint">拖动 / WASD 移动 · 自动开火 · 空格炸弹 · Esc 暂停</div>
+                </section>
+
+                <section class="sf-screen sf-screen--panel" id="sfHangar" hidden>
+                    <h2 class="sf-panel-title" data-sf="chooseShip">选择战机</h2>
+                    <div class="sf-ships" id="sfShipList"></div>
+                    <button type="button" class="sf-btn sf-btn--ghost" id="sfHangarBack" data-sf="back">返回</button>
+                </section>
+
+                <section class="sf-screen" id="sfPause" hidden>
+                    <h2 class="sf-panel-title" data-sf="paused">暂停</h2>
+                    <div class="sf-pause-stats sf-menu-ship" id="sfPauseStats"></div>
+                    <button type="button" class="sf-btn sf-btn--primary" id="sfResumeBtn" data-sf="resume">继续</button>
+                    <button type="button" class="sf-btn sf-btn--ghost" id="sfRestartBtn" data-sf="restart">重新开始</button>
+                    <button type="button" class="sf-btn sf-btn--ghost" id="sfQuitBtn" data-sf="quit">返回主菜单</button>
+                </section>
+
+                <section class="sf-screen sf-screen--panel" id="sfUpgrade" hidden>
+                    <h2 class="sf-panel-title" data-sf="chooseUpgrade">选择强化</h2>
+                    <div class="sf-upcards" id="sfUpgradeCards"></div>
+                    <div class="sf-menu-hint" data-sf="upgradeHint">按 1 / 2 / 3 或点击选择</div>
+                </section>
+
+                <section class="sf-screen sf-screen--panel" id="sfBoard" hidden>
+                    <h2 class="sf-panel-title" data-sf="board">排行榜</h2>
+                    <div class="sf-board" id="sfBoardList"></div>
+                    <div class="sf-menu-row">
+                        <button type="button" class="sf-btn sf-btn--ghost" id="sfBoardBack" data-sf="back">返回</button>
+                        <button type="button" class="sf-btn sf-btn--ghost sf-btn--danger" id="sfBoardClear" data-sf="clearBoard">清空排行榜</button>
+                    </div>
+                </section>
+
+                <section class="sf-screen sf-screen--panel" id="sfAch" hidden>
+                    <h2 class="sf-panel-title"><span data-sf="ach">成就</span><small id="sfAchCount"></small></h2>
+                    <div class="sf-achs" id="sfAchList"></div>
+                    <button type="button" class="sf-btn sf-btn--ghost" id="sfAchBack" data-sf="back">返回</button>
+                </section>
+
+                <section class="sf-screen sf-screen--panel" id="sfSettings" hidden>
+                    <h2 class="sf-panel-title" data-sf="settings">设置</h2>
+                    <div class="sf-set-row"><span data-sf="music">音乐</span><button type="button" class="sf-toggle" id="sfSetMusic">开</button></div>
+                    <div class="sf-set-row"><span data-sf="sfx">音效</span><button type="button" class="sf-toggle" id="sfSetSfx">开</button></div>
+                    <div class="sf-set-row"><span data-sf="shake">屏幕震动</span><button type="button" class="sf-toggle" id="sfSetShake">开</button></div>
+                    <div class="sf-set-row"><span data-sf="language">语言</span><button type="button" class="sf-toggle" id="sfSetLang">中文</button></div>
+                    <button type="button" class="sf-btn sf-btn--ghost" id="sfSettingsBack" data-sf="back">返回</button>
+                </section>
+
+                <section class="sf-screen" id="sfOver" hidden>
+                    <h2 class="sf-over-title" id="sfOverTitle">任务失败</h2>
+                    <div class="sf-over-score"><small data-sf="score">得分</small><b id="sfOverScore">0</b></div>
+                    <div class="sf-over-grid" id="sfOverStats"></div>
+                    <div class="sf-over-save">
+                        <input id="sfNameInput" maxlength="12" autocomplete="off" spellcheck="false" placeholder="输入代号（如 ACE）">
+                        <button type="button" class="sf-btn sf-btn--primary sf-btn--sm" id="sfSaveBtn" data-sf="saveScore">保存成绩</button>
+                    </div>
+                    <div class="sf-menu-row">
+                        <button type="button" class="sf-btn sf-btn--primary" id="sfAgainBtn" data-sf="playAgain">再来一局</button>
+                        <button type="button" class="sf-btn sf-btn--ghost" id="sfMenuBtn" data-sf="quit">返回主菜单</button>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="sf-side">
+                <div class="sf-side-card">
+                    <h3>操作</h3>
+                    <ul>
+                        <li><kbd>WASD</kbd> / <kbd>方向键</kbd> 或直接拖动屏幕移动</li>
+                        <li>自动开火；<kbd>空格</kbd> 或右下 <b>◆</b> 投放炸弹</li>
+                        <li><kbd>Esc</kbd> / <kbd>P</kbd> 暂停，手机切后台会自动暂停</li>
+                    </ul>
+                </div>
+                <div class="sf-side-card">
+                    <h3>怎么玩</h3>
+                    <ul>
+                        <li>连续击杀叠加连击（最高 ×8），受击或 3 秒没击杀会断</li>
+                        <li>蓝色 <b>W</b> 道具箱：同武器升级，异武器切换，最高 Lv.5</li>
+                        <li>每清完一个星区，从 3 项强化里挑 1 项</li>
+                        <li>首领半血进入第二阶段，弹幕更密，还会放小怪</li>
+                    </ul>
+                </div>
+                <div class="sf-side-card">
+                    <h3>四种武器</h3>
+                    <ul>
+                        <li><b style="color:#38bdf8">脉冲激光</b>：笔直高速，稳定输出</li>
+                        <li><b style="color:#4ade80">散射炮</b>：扇形弹幕，清场用</li>
+                        <li><b style="color:#f87171">聚焦光束</b>：贯通灼烧，还能烧掉弹幕</li>
+                        <li><b style="color:#fbbf24">追踪导弹</b>：自动锁敌，带溅射伤害</li>
+                    </ul>
+                </div>
+                <div class="sf-side-card">
+                    <h3>存档</h3>
+                    <ul>
+                        <li>排行榜、成就、设置都存在本机浏览器里，换设备不会同步</li>
+                        <li>最高分、通关记录、累计次数都会帮你记着</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <div class="long-article sf-article">
+            <h2>Starfall Protocol：浏览器里的纵版太空射击</h2>
+            <p>这是 APEXON 的小游戏页面，不用下载安装，点开就能玩。你驾驶一台战机从近地轨道一路打到核心堡垒，穿过 8 个星区、打完 8 场双阶段首领战，把「协议核心」彻底关停。</p>
+            <p>三台战机各有脾气：游隼均衡，蝰蛇快但脆，泰坦皮糙弹猛。四把武器沿途拾取：脉冲激光稳、散射炮清场、聚焦光束穿透还能烧掉敌方弹幕、追踪导弹自动锁敌。每清完一个星区就能挑一项强化——火力、装甲、机动、射速、炸弹、磁力，攒出一条属于自己的套路。</p>
+            <p>游戏支持键盘（WASD / 方向键移动，空格炸弹，Esc 暂停）和触屏（拖动移动，右下角炸弹按钮），手机横竖屏都能玩。音效和音乐由浏览器的 WebAudio 实时合成，不需要加载任何音频文件，整个页面只有几十 KB 的代码，加载飞快。</p>
+            <p>连击系统会在 3 秒内连续击杀时叠加倍率，最高 ×8，受击就断——所以别贪刀。12 项成就和本地排行榜会记录你的每一次征程。</p>
+        </div>
+    </div>
+
+    <script src="js/i18n.js?v=19"></script>
+    <script src="js/common.js?v=47"></script>
+    <script src="js/starfall.js?v=1"></script>
+
+<footer class="site-footer">
+      <div class="site-footer__inner">
+        <nav class="site-footer__nav" aria-label="站点信息">
+          <a href="about.html" data-i18n="footerAbout">关于本站</a>
+          <a href="privacy.html" data-i18n="footerPrivacy">隐私政策</a>
+          <a href="terms.html" data-i18n="footerTerms">服务条款</a>
+          <a href="apps.html" data-i18n="footerApps">APP 下载</a>
+        </nav>
+        <p class="site-footer__copy" data-i18n="footerCopy">© 2026 APEXON · 免费在线认知能力测试</p>
+      </div>
+    </footer>
+</body>
+</html>

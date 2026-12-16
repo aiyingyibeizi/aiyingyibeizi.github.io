@@ -23,6 +23,14 @@
     <style>
         /* ===== APP 下载页 · 应用市场风格 ===== */
         .app-hero { padding-top: 28px; padding-bottom: 6px; text-align: center; }
+        .app-game-banner { display: flex; align-items: center; gap: 14px; margin: 4px 0 22px; padding: 14px 18px; border-radius: 16px; border: 1px solid rgba(125, 211, 252, .35); background: linear-gradient(120deg, rgba(56, 189, 248, .14), rgba(129, 140, 248, .14)); text-decoration: none; color: var(--apex-text, #f8fafc); transition: transform .15s, border-color .15s; }
+        .app-game-banner:hover { transform: translateY(-1px); border-color: rgba(125, 211, 252, .7); }
+        .app-game-banner__icon { font-size: 28px; line-height: 1; }
+        .app-game-banner__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+        .app-game-banner__body b { font-size: 15px; }
+        .app-game-banner__body span { font-size: 12px; color: var(--apex-text-secondary, #9fb0c7); line-height: 1.5; }
+        .app-game-banner__cta { flex: 0 0 auto; padding: 8px 16px; border-radius: 999px; background: linear-gradient(120deg, #38bdf8, #818cf8); color: #04101f; font-weight: 800; font-size: 13px; white-space: nowrap; }
+        @media (max-width: 560px) { .app-game-banner { flex-wrap: wrap; } .app-game-banner__cta { width: 100%; text-align: center; } }
         .app-hero__title { font-size: 1.9rem; font-weight: 800; margin: 0 0 8px; letter-spacing: .5px;
             background: linear-gradient(135deg, #22d3ee 0%, #8b7efc 55%, #f472b6 100%);
             -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -161,6 +169,7 @@
                     <a href="visual.html" data-i18n="navVisual">视觉记忆</a>
                     <a href="sequence.html" data-i18n="navSequence">序列记忆</a>
                     <a href="aim.html" data-i18n="navAim">瞄准训练</a>
+                    <a href="starfall.html" data-i18n="navStarfall">星际陨落</a>
                     <a href="stroop.html" data-i18n="navStroop">Stroop 测试</a>
                     <a href="nback.html" data-i18n="navNback">N-Back 测试</a>
                     <a href="taskswitch.html" data-i18n="navTaskswitch">Task Switching</a>
@@ -196,6 +205,15 @@
             <h1 class="app-hero__title">📱 <span data-i18n="navApp">APP</span></h1>
             <p class="app-hero__desc" data-i18n="appsSubtitle">APEXON 的移动应用在这里发布与更新。挑一个下载安装，装上就能用；新版发布后，应用内也会提示你更新。</p>
         </div>
+
+        <a class="app-game-banner" href="starfall.html">
+            <span class="app-game-banner__icon" aria-hidden="true">🚀</span>
+            <span class="app-game-banner__body">
+                <b data-i18n="cardStarfallTitle">星际陨落 · Starfall Protocol</b>
+                <span data-i18n="appsGameBannerDesc">网页版小游戏已上线：3 台战机、4 种武器、8 个星区、8 场双阶段首领战，无需安装，打开就能玩。</span>
+            </span>
+            <span class="app-game-banner__cta" data-i18n="appsGameBannerCta">在线开玩 →</span>
+        </a>
 
         <div class="app-grid" id="appGrid" aria-live="polite"></div>
 

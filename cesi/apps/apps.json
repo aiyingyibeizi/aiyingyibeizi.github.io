@@ -128,6 +128,7 @@
         "date": "2026-11-29",
         "size": "8.79 MB",
         "file": "apps/apexon-starfall-1.0.0.apk",
+        "webUrl": "starfall.html",
         "downloadUrl": "https://apexon.qzz.io/apps/apexon-starfall-1.0.0.apk",
         "sha256": "5870157822aa05c8577d9f29a27ed8e0cdc094ffeeb58bb74f412a86da204262",
         "minSdk": 24,

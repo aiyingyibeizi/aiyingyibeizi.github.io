@@ -2679,7 +2679,8 @@
         { file: 'stroop.html', key: 'navStroop', icon: '🌈' },
         { file: 'nback.html', key: 'navNback', icon: '🧠' },
         { file: 'taskswitch.html', key: 'navTaskswitch', icon: '🔀' },
-        { file: 'visualsearch.html', key: 'navVisualsearch', icon: '🔍' }
+        { file: 'visualsearch.html', key: 'navVisualsearch', icon: '🔍' },
+        { file: 'starfall.html', key: 'navStarfall', icon: '🚀' }
       ];
       const file = (location.pathname.split('/').pop() || '').toLowerCase();
       const current = TESTS.find(x => x.file === file);
@@ -3053,6 +3054,7 @@
         'visual.html': 'navVisual',
         'sequence.html': 'navSequence',
         'aim.html': 'navAim',
+        'starfall.html': 'navStarfall',
         'music.html': 'navMusic'
       };
 
