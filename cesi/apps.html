@@ -287,11 +287,19 @@
             // 其它下载渠道：Windows 安装包、网页版。都由主站统一分发，
             // 网页端与各端入口都指回这里，避免版本分散在多处。
             var extraLinks = [];
+            var winVer = latest.windowsVersion ? ' · ' + esc(latest.windowsVersion) : '';
             if (latest.windowsFile) {
-                extraLinks.push('<a class="app-dl app-dl--alt" href="' + esc(latest.windowsFile) + '" download rel="noopener">🪟 Windows 安装包</a>');
+                var winLabel = latest.windowsSetupFile ? '🪟 Windows 便携版' : '🪟 Windows 安装包';
+                extraLinks.push('<a class="app-dl app-dl--alt" href="' + esc(latest.windowsFile) + '" download rel="noopener">' + winLabel + winVer + '</a>');
+            }
+            if (latest.windowsSetupFile) {
+                extraLinks.push('<a class="app-dl app-dl--alt" href="' + esc(latest.windowsSetupFile) + '" download rel="noopener">🪟 Windows 安装包' + winVer + '</a>');
             }
             if (latest.webUrl) {
                 extraLinks.push('<a class="app-dl app-dl--alt" href="' + esc(latest.webUrl) + '" target="_blank" rel="noopener">🌐 网页版</a>');
+            }
+            if (latest.metaFile) {
+                extraLinks.push('<a class="app-dl app-dl--alt" href="' + esc(latest.metaFile) + '" target="_blank" rel="noopener">🧾 版本 JSON</a>');
             }
             if (extraLinks.length) {
                 dlHTML += '<div class="app-dl-extra">' + extraLinks.join('') + '</div>';

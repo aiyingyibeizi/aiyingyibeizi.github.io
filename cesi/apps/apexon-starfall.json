@@ -1,0 +1,30 @@
+{
+  "id": "com.apexon.starfall",
+  "name": "APEXON: Starfall Protocol",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "releaseDate": "2026-11-29",
+  "platform": "android",
+  "packageType": "apk",
+  "minAndroidSdk": 24,
+  "minOsVersion": "Android 7.0",
+  "files": {
+    "apk": {
+      "file": "apps/apexon-starfall-1.0.0.apk",
+      "size": 9214831,
+      "sizeText": "8.79 MB",
+      "sha256": "5870157822aa05c8577d9f29a27ed8e0cdc094ffeeb58bb74f412a86da204262",
+      "url": "https://apexon.qzz.io/apps/apexon-starfall-1.0.0.apk"
+    },
+    "windowsSetup": {
+      "file": "apps/apexon-starfall-setup-1.0.0.exe",
+      "size": 4587180,
+      "sizeText": "4.37 MB",
+      "sha256": "de57ad9d516f7139b8d00373334c0e0ce85453b3cab6f76a13d4e662ff7bd338",
+      "url": "https://apexon.qzz.io/apps/apexon-starfall-setup-1.0.0.exe"
+    }
+  },
+  "notes": [
+    "首个版本：3 台战机、4 种武器、8 个星区、8 场双阶段 Boss、12 项成就、本地排行榜。"
+  ]
+}
