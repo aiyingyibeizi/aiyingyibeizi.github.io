@@ -5,7 +5,7 @@
       "id": "apexon-weather",
       "name": "APEXON 天气",
       "tagline": "把「看一眼天气」这件事做到极致",
-      "icon": "apps/apexon-weather-icon.png?v=48",
+      "icon": "apps/apexon-weather-icon.png?v=49",
       "platform": "android",
       "requirements": "Android 7.0+",
       "description": "实时天气、24 小时逐时预报、7 天趋势、空气质量与灾害预警，一屏读完。动态背景随天气切换，离线也能看上一份数据。",
@@ -15,131 +15,25 @@
         "离线可用"
       ],
       "latest": {
-        "version": "2.9.12",
-        "versionCode": 48,
+        "version": "2.10.0",
+        "versionCode": 49,
         "packageType": "apk",
-        "date": "2026-12-04",
-        "size": "36.52 MB",
-        "file": "apps/apexon-weather-2.9.12.apk?v=48",
-        "downloadUrl": "https://apexon.qzz.io/apps/apexon-weather-2.9.12.apk?v=48",
-        "sha256": "0acf6d9ed5d4e8c250be76311cd3cc8348ed6c9fd6ec88565c59d840551dd851",
+        "date": "2026-12-27",
+        "size": "36.69 MB",
+        "file": "apps/apexon-weather-2.10.0.apk?v=49",
+        "downloadUrl": "https://apexon.qzz.io/apps/apexon-weather-2.10.0.apk?v=49",
+        "sha256": "281a98ea6a013c79cc433b1cdaa3d48b10b65f532613179cf81f529cb2354567",
         "minSdk": 24,
         "changelog": [
-          "首页顶部新增公告条：管理员在控制台发布后，打开即见，可手动关闭；换成新公告会重新出现。",
-          "后台可设置最低版本：低于门槛的客户端会先提示更新，避免旧版本继续使用。"
+          "底部导航改为 天气 / 城市 / 好友 / 发现，设置移到首页右上角齿轮，改为全屏独立设置页。",
+          "好友与聊天合并为独立页面：单向牵挂与双向牵手同页管理，支持自己起昵称或随机生成、单方面备注、全屏聊天、已读与 2 分钟撤回、聊天记录导出。",
+          "普通用户每天 30 条、每条 140 字；兑换码或长期关系不限量；夜间免打扰可调时段。",
+          "聊天记录服务端永久归档；解除、到期、拉黑均保留只读历史，「删除对话」只清界面显示。",
+          "首页重排：预警合一、出门前看一眼、24h 曲线标注最冷最热、气象详情合并、生活指数折叠；发现页精简并折叠低频工具。",
+          "新增 10 语言隐私政策、首启同意弹窗、意见反馈、24h 天气名片、纪念日与「同一片天」分享图。"
         ],
-        "windowsFile": "apps/apexon-weather-setup-2.9.12.exe?v=48",
-        "webUrl": "https://weather.apexon.qzz.io/",
-        "metaFile": "apps/apexon-weather.json"
-      }
-    },
-    {
-      "id": "apexon-music",
-      "name": "APEXON Music",
-      "tagline": "收藏的歌，装进口袋里听",
-      "icon": "apps/apexon-music-icon.png",
-      "platform": "android",
-      "requirements": "Android 6.0+",
-      "description": "APEXON Music 的音乐播放器：Windows 客户端与 Android 原生 APK 同源。收藏、歌单、最近播放都在；播放走服务端整首缓存，网易云 → 酷狗 → QQ音乐 三源兜底，8 秒不出声自动换源。安卓端带原生 MediaSession 通知、桌面歌词与 4×2 桌面小组件。",
-      "highlights": [
-        "三端同源",
-        "原生播放器 · 桌面歌词",
-        "三源兜底 · 8 秒换源"
-      ],
-      "latest": {
-        "version": "2.0.3",
-        "versionCode": 20003,
-        "packageType": "apk",
-        "date": "2026-12-03",
-        "size": "118 KB",
-        "file": "apps/apexon-music-2.0.3.apk",
-        "downloadUrl": "https://apexon.qzz.io/apps/apexon-music-2.0.3.apk",
-        "sha256": "dc9e2b1636f3d53efb9229fdfa2b186aa8f705542ff12d06c4085862bc604e4c",
-        "minSdk": 23,
-        "changelog": [
-          "播放改为走服务端代理（统一 Referer + 命中整首缓存），服务端在后台整首缓存当前歌曲，后续重播直接读缓存。",
-          "单个音源拿不到地址时自动按 网易云 → 酷狗 → QQ音乐 换源，搜同歌名+歌手匹配后再取地址。",
-          "开播 8 秒还没真正出声，自动换下一个音源；没有备用源就自动切下一首。",
-          "版本升至 2.0.3 / versionCode 20003，沿用原签名可直接覆盖升级。"
-        ],
-        "windowsFile": "apps/apexon-music-1.3.10.exe",
-        "windowsVersion": "1.3.10",
-        "windowsSize": "59.54 MB",
-        "windowsSha256": "06f1b86b5a930bff1e20c31c638c2bed04c30fba0783d822cd4256fc1ac7e291",
-        "windowsSetupFile": "apps/apexon-music-setup-1.3.10.exe",
-        "windowsSetupSize": "52.39 MB",
-        "windowsSetupSha256": "115d1363a7b09c631aa9dd664022b5efb7b6ee81a2ab31fc33ed56f9158072e7",
-        "webUrl": "https://apexon.eu.cc/",
-        "metaFile": "apps/apexon-music.json"
-      }
-    },
-    {
-      "id": "apexon-video",
-      "name": "APEXON Video",
-      "tagline": "自建片库的视频播放器",
-      "icon": "apps/apexon-video-icon.png",
-      "platform": "android",
-      "requirements": "Android 7.0+",
-      "description": "自建片库的视频播放器，和 APEXON Music 共用一套后台体系与一条隧道。首页有继续观看、最新与分类；播放页左侧播放器 + 右侧线路面板，一条线路不行就换一条；内置爬取线路：输入片名 → 必应站内搜索找到官方播放页 → 自动套解析线路。",
-      "highlights": [
-        "自建片库",
-        "多线路切换",
-        "继续观看按剧去重"
-      ],
-      "latest": {
-        "version": "2.1.4",
-        "versionCode": 20104,
-        "packageType": "apk",
-        "date": "2026-12-12",
-        "size": "5.04 MB",
-        "file": "apps/apexon-video-2.1.4.apk",
-        "downloadUrl": "https://apexon.qzz.io/apps/apexon-video-2.1.4.apk",
-        "sha256": "d4ea55f829d7357696ecce4f6c2abe88ac417d452e3999b69be3769040ac9892",
-        "minSdk": 24,
-        "changelog": [
-          "继续观看按剧去重，一部剧只留一张卡；卡片下方小字显示线路、集数与进度。",
-          "跨域线路无秒数时显示继续看，原生播放器记录百分比和时长。"
-        ],
-        "windowsFile": "apps/apexon-video-2.1.4.exe",
-        "windowsVersion": "2.1.4",
-        "windowsSize": "44.61 MB",
-        "windowsSha256": "35995b59c22e46255f2a4a19798443ce1b8dae007000cf0a112c65f0f9c7b77c",
-        "webUrl": "https://synb.eu.cc/",
-        "metaFile": "apps/apexon-video.json"
-      }
-    },
-    {
-      "id": "apexon-starfall",
-      "name": "APEXON: Starfall Protocol",
-      "tagline": "可离线运行的纵版太空射击游戏",
-      "icon": "apps/apexon-starfall-icon.png",
-      "platform": "android",
-      "requirements": "Android 7.0+",
-      "description": "一款可离线运行的纵版太空射击游戏。3 台战机、4 种武器、8 个星区、8 场双阶段 Boss、连击系统、道具成长、12 项成就、本地排行榜。Web / Android / Windows 三端同源。",
-      "highlights": [
-        "3 台战机 · 4 种武器",
-        "8 个星区 · 8 场双阶段 Boss",
-        "离线可玩 · 三端同源"
-      ],
-      "latest": {
-        "version": "1.0.0",
-        "versionCode": 1,
-        "packageType": "apk",
-        "date": "2026-11-29",
-        "size": "8.79 MB",
-        "file": "apps/apexon-starfall-1.0.0.apk",
-        "webUrl": "starfall.html",
-        "downloadUrl": "https://apexon.qzz.io/apps/apexon-starfall-1.0.0.apk",
-        "sha256": "5870157822aa05c8577d9f29a27ed8e0cdc094ffeeb58bb74f412a86da204262",
-        "minSdk": 24,
-        "changelog": [
-          "首个版本：3 台战机、4 种武器、8 个星区、8 场双阶段 Boss、12 项成就、本地排行榜。"
-        ],
-        "windowsFile": "apps/apexon-starfall-setup-1.0.0.exe",
-        "windowsVersion": "1.0.0",
-        "windowsSize": "4.37 MB",
-        "windowsSha256": "de57ad9d516f7139b8d00373334c0e0ce85453b3cab6f76a13d4e662ff7bd338",
-        "metaFile": "apps/apexon-starfall.json"
+        "windowsFile": "apps/apexon-weather-setup-2.10.0.exe?v=49",
+        "webUrl": "https://weather.apexon.qzz.io/"
       }
     }
   ],

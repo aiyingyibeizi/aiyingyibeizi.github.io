@@ -2,13 +2,13 @@
   "id": "com.apexon.weather",
   "name": "APEXON Weather",
   "nameZh": "APEXON 天气",
-  "version": "2.9.12",
-  "versionCode": 48,
-  "releaseDate": "2026-12-04",
-  "buildTime": "2026-12-04T18:30:18+08:00",
-  "size": 38290619,
-  "sizeText": "36.52 MB",
-  "sha256": "0ACF6D9ED5D4E8C250BE76311CD3CC8348ED6C9FD6EC88565C59D840551DD851",
+  "version": "2.10.0",
+  "versionCode": 49,
+  "releaseDate": "2026-12-27",
+  "buildTime": "2026-12-27T14:51:57+08:00",
+  "size": 38477174,
+  "sizeText": "36.69 MB",
+  "sha256": "281A98EA6A013C79CC433B1CDAA3D48B10B65F532613179CF81F529CB2354567",
   "platform": "android",
   "packageType": "apk",
   "architectures": "universal",
@@ -19,7 +19,7 @@
   "publisher": "APEXON",
   "license": "Proprietary",
   "homepage": "https://apexon.qzz.io/",
-  "downloadUrl": "https://apexon.qzz.io/apps/apexon-weather-2.9.12.apk?v=48",
+  "downloadUrl": "https://apexon.qzz.io/apps/apexon-weather-2.10.0.apk?v=49",
   "icon": "icon-512x512.png",
   "iconUrl": "",
   "summary": "一个安静、克制、为每天而生的天气应用。",
@@ -28,44 +28,84 @@
   "descriptionEn": "APEXON Weather takes \"just checking the weather\" to its limit.\n\nReal-time conditions, 24-hour hourly forecast, 7-day trend, air quality with health advice and weather alerts — all readable on a single screen. The background shifts with the sky: clear, rain, snow, thunder, fog, starfield, each with its own palette.\n\nIt is thrifty: layered caching and request de-duplication keep daily API calls to a minimum, and a saved snapshot is still there when the network is not. It is also quiet: no pop-ups, no ads, no ornamental animation — only the numbers you actually need.\n\nCity search and multi-city management, auto / light / dark themes, 10 languages, safe-area aware on both iOS and Android, and installable to the home screen for offline use.\n\nI cannot control the weather, but I try my best to explain it clearly.",
   "changelogI18n": {
     "zh-CN": [
-      "首页顶部新增公告条：管理员在控制台发布后，打开即见，可手动关闭；换成新公告会重新出现。",
-      "后台可设置最低版本：低于门槛的客户端会先提示更新，避免旧版本继续使用。"
+      "底部导航改为 天气 / 城市 / 好友 / 发现，设置移到首页右上角齿轮，改为全屏独立设置页。",
+      "好友与聊天合并为独立页面：单向牵挂与双向牵手同页管理，支持自己起昵称或随机生成、单方面备注、全屏聊天、已读与 2 分钟撤回、聊天记录导出。",
+      "普通用户每天 30 条、每条 140 字；兑换码或长期关系不限量；夜间免打扰可调时段。",
+      "聊天记录服务端永久归档；解除、到期、拉黑均保留只读历史，「删除对话」只清界面显示。",
+      "首页重排：预警合一、出门前看一眼、24h 曲线标注最冷最热、气象详情合并、生活指数折叠；发现页精简并折叠低频工具。",
+      "新增 10 语言隐私政策、首启同意弹窗、意见反馈、24h 天气名片、纪念日与「同一片天」分享图。"
     ],
     "zh-TW": [
-      "首頁頂部新增公告條：管理員在控制台發布後，打開即見，可手動關閉；換成新公告會重新出現。",
-      "後台可設定最低版本：低於門檻的用戶端會先提示更新，避免舊版本繼續使用。"
+      "底部導覽改為 天氣 / 城市 / 好友 / 發現，設定移到首頁右上角齒輪，改為全螢幕獨立設定頁。",
+      "好友與聊天合併為獨立頁面：單向牽掛與雙向牽手同頁管理，支援自訂暱稱或隨機產生、單方面備註、全螢幕聊天、已讀與 2 分鐘撤回、聊天記錄匯出。",
+      "一般用戶每天 30 則、每則 140 字；兌換碼或長期關係不限量；夜間免打擾可調時段。",
+      "聊天記錄伺服器永久歸檔；解除、到期、封鎖均保留唯讀歷史，「刪除對話」只清除介面顯示。",
+      "首頁重排：預警合一、出門前看一眼、24h 曲線標註最冷最熱、氣象詳情合併、生活指數摺疊；發現頁精簡並摺疊低頻工具。",
+      "新增 10 語言隱私政策、首次啟動同意彈窗、意見回饋、24h 天氣名片、紀念日與「同一片天」分享圖。"
     ],
     "en": [
-      "New notice bar on the home screen: whatever the console publishes shows up on launch and can be dismissed; a new notice appears again.",
-      "Minimum version policy: clients below the threshold set in the console are asked to update first."
+      "Bottom navigation is now Weather / Cities / Friends / Discover; Settings moved to the gear at the top right as a full-screen page.",
+      "Friends and chat merged into one page: one-way care and two-way bonds together, custom or random nicknames, one-way remarks, full-screen chat, read receipts, 2-minute recall and chat export.",
+      "Regular users get 30 messages a day at 140 characters each; redeem codes or long-term bonds are unlimited; adjustable quiet hours.",
+      "Chat history is archived permanently on the server; ending, expiry and blocking keep read-only history; Delete conversation only clears the on-screen view.",
+      "Home reordered: unified alerts, before-you-head-out card, hottest/coldest marks on the 24h curve, merged weather details, collapsible life indices; Discover simplified with low-frequency tools folded.",
+      "New 10-language privacy policy, first-launch consent dialog, feedback, 24h weather card, anniversaries and Same Sky share cards."
     ],
     "ja": [
-      "ホーム上部にお知らせバーを追加：コンソールで公開すると起動時に表示され、閉じることもできます。新しいお知らせなら再表示されます。",
-      "最低バージョンを設定可能：基準より古いクライアントには先に更新を促します。"
+      "下部ナビを 天気 / 都市 / フレンド / 発見 に変更し、設定は右上の歯車から全画面の専用ページへ移動しました。",
+      "フレンドとチャットを専用ページに統合：片方向の気遣いと双方向のつながりを同じ画面で管理し、自分で決める／ランダムなニックネーム、片方向メモ、全画面チャット、既読、2 分以内の取り消し、履歴の書き出しに対応。",
+      "通常ユーザーは 1 日 30 通・1 通 140 文字まで。引き換えコードまたは長期のつながりは無制限。夜間のおやすみ時間帯を設定可能。",
+      "チャット履歴はサーバーに永久アーカイブされます。解除・期限切れ・ブロック後も閲覧専用で残り、「会話を削除」は画面表示だけを消します。",
+      "ホームを再構成：警報を統合、出かける前チェック、24 時間曲線に最高／最低の印、気象詳細を統合、生活指数を折りたたみ。発見ページは整理し、低頻度ツールを折りたたみました。",
+      "10 言語のプライバシーポリシー、初回同意ダイアログ、ご意見送信、24 時間天気カード、記念日、同じ空のシェア画像を追加しました。"
     ],
     "ko": [
-      "홈 상단에 공지 바 추가: 콘솔에서 게시하면 실행 시 표시되고 닫을 수 있습니다. 새 공지는 다시 나타납니다.",
-      "최소 버전 설정: 기준보다 낮은 클라이언트에는 먼저 업데이트를 안내합니다."
+      "하단 내비게이션을 날씨 / 도시 / 친구 / 발견으로 변경하고, 설정은 오른쪽 위 톱니바퀴에서 전체 화면 전용 페이지로 옮겼습니다.",
+      "친구와 채팅을 전용 페이지로 통합했습니다. 단방향 관심과 양방향 연결을 한 화면에서 관리하고, 직접 정하거나 무작위로 만드는 닉네임, 단방향 메모, 전체 화면 채팅, 읽음 표시, 2분 내 회수, 대화 내보내기를 지원합니다.",
+      "일반 사용자는 하루 30통, 한 통에 140자까지이며 교환 코드나 장기 관계는 무제한입니다. 야간 방해 금지 시간대를 조절할 수 있습니다.",
+      "채팅 기록은 서버에 영구 보관됩니다. 해제, 만료, 차단 후에도 읽기 전용 기록이 남으며 대화 삭제는 화면 표시만 지웁니다.",
+      "홈을 재구성했습니다. 경보 통합, 외출 전 확인, 24시간 곡선의 최고/최저 표시, 기상 상세 통합, 생활 지수 접기. 발견 페이지는 정리하고 사용 빈도가 낮은 도구를 접었습니다.",
+      "10개 언어 개인정보 처리방침, 첫 실행 동의 창, 의견 보내기, 24시간 날씨 카드, 기념일, 같은 하늘 공유 이미지를 추가했습니다."
     ],
     "fr": [
-      "Nouvelle barre d'annonce en haut de l'accueil : ce que publie la console s'affiche au lancement et peut être fermé ; une nouvelle annonce réapparaît.",
-      "Version minimale configurable : les clients sous le seuil défini dans la console sont invités à se mettre à jour d'abord."
+      "La navigation basse devient Météo / Villes / Amis / Découvrir ; les réglages passent par la roue dentée en haut à droite, sur une page plein écran.",
+      "Amis et chat réunis sur une page dédiée : attention unilatérale et liens réciproques, pseudo libre ou aléatoire, notes unilatérales, chat plein écran, accusés de lecture, rappel sous 2 minutes et export de l'historique.",
+      "Les utilisateurs ordinaires disposent de 30 messages par jour de 140 caractères ; les codes d'échange ou les liens de longue durée sont illimités ; heures calmes réglables.",
+      "L'historique du chat est archivé définitivement sur le serveur ; fin, expiration ou blocage conservent un historique en lecture seule ; Supprimer la conversation n'efface que l'affichage.",
+      "Accueil réorganisé : alertes unifiées, carte Avant de sortir, repères le plus froid/le plus chaud sur la courbe 24 h, détails météo fusionnés, indices repliables ; Découvrir simplifié avec les outils rares repliés.",
+      "Nouvelle politique de confidentialité en 10 langues, consentement au premier lancement, avis, carte météo 24 h, anniversaires et images À même ciel."
     ],
     "de": [
-      "Neue Hinweisleiste oben auf der Startseite: Was die Konsole veröffentlicht, erscheint beim Start und lässt sich schließen; ein neuer Hinweis erscheint erneut.",
-      "Mindestversion einstellbar: Clients unter der in der Konsole gesetzten Grenze werden zuerst zum Update aufgefordert."
+      "Die untere Navigation heißt jetzt Wetter / Städte / Freunde / Entdecken; Einstellungen öffnen sich über das Zahnrad oben rechts als eigene Vollbildseite.",
+      "Freunde und Chat auf einer eigenen Seite vereint: einseitige Fürsorge und beidseitige Verbindungen, eigener oder zufälliger Nickname, einseitige Notizen, Vollbild-Chat, Lesebestätigung, 2-Minuten-Zurückruf und Verlaufsexport.",
+      "Normale Nutzer haben 30 Nachrichten pro Tag mit je 140 Zeichen; Einlösecodes oder langfristige Verbindungen sind unbegrenzt; Ruhezeiten einstellbar.",
+      "Der Chatverlauf wird dauerhaft auf dem Server archiviert; Beenden, Ablauf und Blockieren erhalten den Verlauf schreibgeschützt; Unterhaltung löschen entfernt nur die Anzeige.",
+      "Startseite neu geordnet: vereinte Warnungen, Karte Bevor du losgehst, kälteste/wärmste Marken auf der 24-h-Kurve, zusammengeführte Wetterdetails, einklappbare Lebensindizes; Entdecken vereinfacht.",
+      "Neue Datenschutzerklärung in 10 Sprachen, Einwilligung beim ersten Start, Feedback, 24-h-Wetterkarte, Jahrestage und Gleicher Himmel-Karten."
     ],
     "es": [
-      "Nueva barra de avisos en la parte superior de inicio: lo que publique la consola aparece al abrir y se puede cerrar; un aviso nuevo vuelve a mostrarse.",
-      "Versión mínima configurable: los clientes por debajo del umbral definido en la consola deben actualizar primero."
+      "La navegación inferior pasa a Tiempo / Ciudades / Amigos / Descubrir; Ajustes se abre desde el engranaje superior derecho en una página a pantalla completa.",
+      "Amigos y chat unidos en una página: cuidado unilateral y vínculos mutuos, apodo propio o aleatorio, notas unilaterales, chat a pantalla completa, confirmación de lectura, retirada en 2 minutos y exportación del historial.",
+      "Los usuarios normales tienen 30 mensajes al día de 140 caracteres; los códigos de canje o vínculos largos son ilimitados; horas de silencio ajustables.",
+      "El historial del chat se archiva permanentemente en el servidor; finalizar, caducar o bloquear conserva el historial en solo lectura; Eliminar conversación solo limpia la pantalla.",
+      "Inicio reorganizado: alertas unificadas, tarjeta Antes de salir, marcas de más frío/calor en la curva de 24 h, detalles del tiempo unidos, índices plegables; Descubrir simplificado.",
+      "Nueva política de privacidad en 10 idiomas, consentimiento al primer inicio, comentarios, tarjeta del tiempo 24 h, aniversarios y tarjetas Mismo cielo."
     ],
     "pt": [
-      "Nova barra de avisos no topo do início: o que a consola publicar aparece ao abrir e pode ser fechado; um novo aviso volta a aparecer.",
-      "Versão mínima configurável: os clientes abaixo do limite definido na consola têm de atualizar primeiro."
+      "A navegação inferior passa a Tempo / Cidades / Amigos / Descobrir; as Configurações abrem pela engrenagem no canto superior direito numa página inteira.",
+      "Amigos e chat unidos numa página: cuidado unilateral e laços mútuos, apelido próprio ou aleatório, notas unilaterais, chat em ecrã inteiro, confirmação de leitura, retirada em 2 minutos e exportação do histórico.",
+      "Utilizadores normais têm 30 mensagens por dia de 140 caracteres; códigos de troca ou laços de longa duração são ilimitados; horário de silêncio ajustável.",
+      "O histórico do chat é arquivado permanentemente no servidor; terminar, expirar ou bloquear mantém o histórico em leitura; Eliminar conversa só limpa a exibição.",
+      "Início reorganizado: alertas unificados, cartão Antes de sair, marcas de mais frio/mais quente na curva de 24 h, detalhes do tempo unidos, índices recolhíveis; Descobrir simplificado.",
+      "Nova política de privacidade em 10 idiomas, consentimento no primeiro arranque, feedback, cartão do tempo 24 h, aniversários e cartões Mesmo Céu."
     ],
     "ru": [
-      "Новая полоса объявлений сверху главной: опубликованное в консоли показывается при запуске и закрывается; новое объявление появится снова.",
-      "Настраиваемая минимальная версия: клиентам ниже порога из консоли сначала предлагается обновиться."
+      "Нижняя навигация теперь Погода / Города / Друзья / Обзор; настройки открываются по шестерёнке справа вверху как отдельная полноэкранная страница.",
+      "Друзья и чат объединены на одной странице: односторонняя забота и взаимные связи, свой или случайный ник, односторонние заметки, полноэкранный чат, статус прочтения, отзыв за 2 минуты и экспорт переписки.",
+      "Обычным пользователям доступно 30 сообщений в день по 140 символов; коды обмена или долгосрочные связи без лимита; тихие часы настраиваются.",
+      "История чата навсегда архивируется на сервере; завершение, истечение срока и блокировка сохраняют историю для чтения; Удалить диалог очищает только отображение.",
+      "Главная перестроена: объединённые предупреждения, карточка Перед выходом, отметки самой низкой и высокой температуры на 24-часовом графике, объединённые детали погоды, сворачиваемые индексы; Обзор упрощён.",
+      "Новая политика конфиденциальности на 10 языках, согласие при первом запуске, обратная связь, карточка погоды на 24 часа, годовщины и карточки Общее небо."
     ]
   },
   "tags": [
@@ -78,13 +118,21 @@
   ],
   "requirements": "Android 7.0（API 24）及以上；无需 Google 服务；首次启动需授予定位权限以获取本地天气。",
   "requirementsEn": "Android 7.0 (API 24) or later; no Google services required; location permission is requested on first launch for local weather.",
-  "fileName": "apexon-weather-2.9.12.apk",
+  "fileName": "apexon-weather-2.10.0.apk",
   "changelog": [
-    "首页顶部新增公告条：管理员在控制台发布后，打开即见，可手动关闭；换成新公告会重新出现。",
-    "后台可设置最低版本：低于门槛的客户端会先提示更新，避免旧版本继续使用。"
+    "底部导航改为 天气 / 城市 / 好友 / 发现，设置移到首页右上角齿轮，改为全屏独立设置页。",
+    "好友与聊天合并为独立页面：单向牵挂与双向牵手同页管理，支持自己起昵称或随机生成、单方面备注、全屏聊天、已读与 2 分钟撤回、聊天记录导出。",
+    "普通用户每天 30 条、每条 140 字；兑换码或长期关系不限量；夜间免打扰可调时段。",
+    "聊天记录服务端永久归档；解除、到期、拉黑均保留只读历史，「删除对话」只清界面显示。",
+    "首页重排：预警合一、出门前看一眼、24h 曲线标注最冷最热、气象详情合并、生活指数折叠；发现页精简并折叠低频工具。",
+    "新增 10 语言隐私政策、首启同意弹窗、意见反馈、24h 天气名片、纪念日与「同一片天」分享图。"
   ],
   "changelogEn": [
-    "New notice bar on the home screen: whatever the console publishes shows up on launch and can be dismissed; a new notice appears again.",
-    "Minimum version policy: clients below the threshold set in the console are asked to update first."
+    "Bottom navigation is now Weather / Cities / Friends / Discover; Settings moved to the gear at the top right as a full-screen page.",
+    "Friends and chat merged into one page: one-way care and two-way bonds together, custom or random nicknames, one-way remarks, full-screen chat, read receipts, 2-minute recall and chat export.",
+    "Regular users get 30 messages a day at 140 characters each; redeem codes or long-term bonds are unlimited; adjustable quiet hours.",
+    "Chat history is archived permanently on the server; ending, expiry and blocking keep read-only history; Delete conversation only clears the on-screen view.",
+    "Home reordered: unified alerts, before-you-head-out card, hottest/coldest marks on the 24h curve, merged weather details, collapsible life indices; Discover simplified with low-frequency tools folded.",
+    "New 10-language privacy policy, first-launch consent dialog, feedback, 24h weather card, anniversaries and Same Sky share cards."
   ]
 }
